@@ -1,0 +1,58 @@
+{
+  "web": [
+    "Introduction au développement web", "HTML essentiel", "CSS essentiel",
+    "Bases de JavaScript", "Variables et types", "Conditions", "Boucles",
+    "Fonctions", "Tableaux et objets", "Programmation asynchrone",
+    "Modules JavaScript", "Introduction à TypeScript"
+  ],
+  "typescript": [
+    "Pourquoi TypeScript", "Installation et configuration", "Types primitifs",
+    "Tableaux et tuples", "Interfaces", "Types personnalisés",
+    "Fonctions typées", "Classes", "Héritage", "Génériques", "Enums",
+    "Types union", "Types optionnels", "Bonnes pratiques TypeScript"
+  ],
+  "angular-intro": [
+    "Qu’est-ce qu’Angular", "Angular et les autres frameworks",
+    "Installation de Node.js", "Angular CLI", "Création d’un projet",
+    "Structure d’un projet Angular", "Lancement du serveur", "Premier composant",
+    "Templates", "Interpolation", "Property binding", "Event binding",
+    "Two-way binding", "Directives de contrôle modernes", "Pipes"
+  ],
+  "components": [
+    "Anatomie d’un composant", "Création avec Angular CLI",
+    "Composants standalone", "Propriétés", "Méthodes",
+    "Communication parent-enfant", "Input", "Output", "EventEmitter",
+    "Références de template", "Projection de contenu", "Cycle de vie",
+    "ViewChild", "Composants réutilisables"
+  ],
+  "services": [
+    "Pourquoi utiliser un service", "Création d’un service",
+    "Injection de dépendances", "Provider", "Partage de données", "Singleton",
+    "Séparation de la logique métier", "Stockage local", "Signaux Angular",
+    "État partagé"
+  ],
+  "routing-forms": [
+    "Angular Router", "Définition des routes", "RouterLink",
+    "Paramètres de route", "Routes enfants", "Routes protégées", "Guard",
+    "Lazy loading", "Page 404", "Formulaires template-driven",
+    "Formulaires réactifs", "FormControl", "FormGroup", "Validators",
+    "Messages d’erreur", "FormArray", "Formulaires dynamiques"
+  ],
+  "http-rxjs": [
+    "Introduction aux API REST", "HttpClient", "Requête GET", "Requête POST",
+    "Requête PUT", "Requête DELETE", "Gestion des erreurs",
+    "État de chargement", "Introduction à RxJS", "Observable", "Subscription",
+    "Subject", "BehaviorSubject", "Pipe", "Map", "Filter", "SwitchMap",
+    "DebounceTime", "Async Pipe", "Interceptors",
+    "Authentification par token"
+  ],
+  "advanced": [
+    "Architecture d’une application", "Smart et dumb components",
+    "Gestion d’état", "Signaux avancés", "Change detection",
+    "Optimisation des performances", "Chargement différé", "Tests unitaires",
+    "Tests de composants", "Tests de services", "Sécurité",
+    "Protection contre les injections", "Accessibilité", "Responsive design",
+    "Build de production", "Variables d’environnement", "Déploiement",
+    "Bonnes pratiques professionnelles"
+  ]
+}

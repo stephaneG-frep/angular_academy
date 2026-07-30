@@ -1,0 +1,210 @@
+[
+  {
+    "id": "web", "title": "Prérequis Web", "description": "Les fondations HTML, CSS, JavaScript et TypeScript.", "icon": "language", "color": "1565C0", "order": 1,
+    "lessons": [
+      {
+        "id": "web-intro", "moduleId": "web", "title": "Introduction au développement web", "description": "Comprendre le rôle du navigateur et des trois langages du Web.", "objective": "Distinguer structure, présentation et comportement.", "estimatedMinutes": 12, "difficulty": "Débutant", "order": 1,
+        "content": "Une page web est un document chargé par un navigateur. HTML décrit sa structure, CSS règle son apparence et JavaScript apporte les interactions. Le navigateur analyse ces fichiers pour construire une représentation appelée DOM. Une application Angular s’appuie sur ces mêmes standards : Angular ne remplace pas le Web, il organise la manière de construire des interfaces complexes.",
+        "codeExamples": [{"language": "html", "title": "Une page minimale", "code": "<!doctype html>\n<html lang=\"fr\">\n  <head><meta charset=\"utf-8\"><title>Bonjour</title></head>\n  <body><h1>Mon application</h1></body>\n</html>"}],
+        "keyPoints": ["HTML structure le contenu.", "CSS définit la présentation.", "JavaScript gère le comportement.", "Le navigateur construit le DOM."],
+        "commonMistakes": ["Confondre Java et JavaScript.", "Penser qu’Angular dispense d’apprendre HTML et JavaScript."]
+      },
+      {
+        "id": "web-js", "moduleId": "web", "title": "Bases de JavaScript", "description": "Variables, conditions, tableaux et fonctions.", "objective": "Écrire une fonction JavaScript simple et prévisible.", "estimatedMinutes": 18, "difficulty": "Débutant", "order": 2,
+        "content": "JavaScript manipule des valeurs. Préférez const lorsqu’une variable n’est pas réassignée et let lorsqu’elle doit changer. Les fonctions regroupent une transformation réutilisable. Les méthodes map, filter et find sont omniprésentes dans les applications modernes.",
+        "codeExamples": [{"language": "javascript", "title": "Transformer un tableau", "code": "const prices = [10, 25, 40];\nconst discounted = prices.map(price => price * 0.9);\nconsole.log(discounted);"}],
+        "keyPoints": ["Utiliser const par défaut.", "Une fonction peut retourner une valeur.", "map crée un nouveau tableau."],
+        "commonMistakes": ["Modifier un tableau sans le vouloir.", "Oublier return dans une fonction avec accolades."]
+      },
+      {
+        "id": "web-async", "moduleId": "web", "title": "Asynchrone et modules", "description": "Promesses, async/await, imports et exports.", "objective": "Lire un flux asynchrone et découper le code en modules.", "estimatedMinutes": 20, "difficulty": "Intermédiaire", "order": 3,
+        "content": "Une opération réseau ne termine pas immédiatement. Une Promise représente son résultat futur. async/await permet de l’exprimer de façon lisible. Les modules ES isolent le code grâce à export et import. Angular utilise massivement ces mécanismes.",
+        "codeExamples": [{"language": "javascript", "title": "Attendre une réponse", "code": "export async function loadUsers() {\n  const response = await fetch('/api/users');\n  if (!response.ok) throw new Error('Échec réseau');\n  return response.json();\n}"}],
+        "keyPoints": ["await s’utilise dans une fonction async.", "Toujours gérer les erreurs réseau.", "Un module expose explicitement son API."],
+        "commonMistakes": ["Oublier await.", "Ignorer response.ok.", "Créer des dépendances circulaires."]
+      }
+    ]
+  },
+  {
+    "id": "typescript", "title": "TypeScript", "description": "Rendre JavaScript plus sûr avec un typage progressif.", "icon": "code", "color": "1976D2", "order": 2,
+    "lessons": [
+      {
+        "id": "ts-why", "moduleId": "typescript", "title": "Pourquoi TypeScript", "description": "Les bénéfices du typage statique.", "objective": "Comprendre ce que le compilateur vérifie.", "estimatedMinutes": 12, "difficulty": "Débutant", "order": 1,
+        "content": "TypeScript ajoute à JavaScript un système de types vérifié avant l’exécution. Il détecte tôt de nombreuses incohérences et améliore l’autocomplétion. Le code produit reste du JavaScript standard.",
+        "codeExamples": [{"language": "typescript", "title": "Une fonction typée", "code": "function greet(name: string): string {\n  return `Bonjour ${name}`;\n}\n\ngreet('Ada');"}],
+        "keyPoints": ["TypeScript est un sur-ensemble de JavaScript.", "Les types disparaissent à la compilation.", "L’inférence évite des annotations inutiles."],
+        "commonMistakes": ["Utiliser any partout.", "Croire que les types valident les données reçues à l’exécution."]
+      },
+      {
+        "id": "ts-interfaces", "moduleId": "typescript", "title": "Interfaces et types", "description": "Décrire la forme des objets.", "objective": "Créer un contrat de données réutilisable.", "estimatedMinutes": 16, "difficulty": "Débutant", "order": 2,
+        "content": "Une interface décrit les propriétés attendues d’un objet. Une propriété suivie de ? est optionnelle. Les unions limitent une valeur à plusieurs possibilités explicites et réduisent les états invalides.",
+        "codeExamples": [{"language": "typescript", "title": "Modèle de cours", "code": "interface Course {\n  id: string;\n  title: string;\n  level?: 'beginner' | 'advanced';\n}\n\nconst course: Course = { id: 'ng', title: 'Angular' };"}],
+        "keyPoints": ["Une interface décrit un contrat.", "Les unions documentent les valeurs permises.", "Éviter les assertions de type non justifiées."],
+        "commonMistakes": ["Confondre propriété optionnelle et valeur undefined.", "Dupliquer les mêmes formes d’objet."]
+      },
+      {
+        "id": "ts-generics", "moduleId": "typescript", "title": "Classes et génériques", "description": "Créer des abstractions typées réutilisables.", "objective": "Lire une classe générique simple.", "estimatedMinutes": 22, "difficulty": "Intermédiaire", "order": 3,
+        "content": "Un générique conserve l’information de type tout en permettant la réutilisation. Dans Angular, on le rencontre avec HttpClient, les formulaires typés et les observables.",
+        "codeExamples": [{"language": "typescript", "title": "Réponse générique", "code": "interface ApiResponse<T> {\n  data: T;\n  loading: boolean;\n}\n\nconst result: ApiResponse<string[]> = {\n  data: ['Angular'], loading: false\n};"}],
+        "keyPoints": ["T représente un type fourni plus tard.", "Un générique est préférable à any.", "Les contraintes peuvent limiter T."],
+        "commonMistakes": ["Ajouter un générique sans bénéfice.", "Masquer une erreur avec une assertion."]
+      }
+    ]
+  },
+  {
+    "id": "angular-intro", "title": "Introduction à Angular", "description": "CLI, structure, templates et liaisons de données.", "icon": "angular", "color": "DD0031", "order": 3,
+    "lessons": [
+      {
+        "id": "ng-start", "moduleId": "angular-intro", "title": "Créer un projet Angular", "description": "Installer la CLI et lancer une première application.", "objective": "Identifier les commandes et dossiers essentiels.", "estimatedMinutes": 18, "difficulty": "Débutant", "order": 1,
+        "content": "Angular CLI automatise la création, le développement et le build. La commande ng new crée un workspace. ng serve lance un serveur local avec rechargement automatique. Le dossier src/app contient l’essentiel de l’application.",
+        "codeExamples": [{"language": "bash", "title": "Démarrer", "code": "npm install -g @angular/cli\nng new mon-app\ncd mon-app\nng serve --open"}],
+        "keyPoints": ["La CLI garantit une structure cohérente.", "ng serve est réservé au développement.", "Le build de production se fait avec ng build."],
+        "commonMistakes": ["Utiliser une version de Node incompatible.", "Confondre serveur de développement et hébergement."]
+      },
+      {
+        "id": "ng-template", "moduleId": "angular-intro", "title": "Templates et interpolation", "description": "Afficher des données dans une vue.", "objective": "Relier une propriété de composant à son template.", "estimatedMinutes": 16, "difficulty": "Débutant", "order": 2,
+        "content": "Le template décrit la vue d’un composant. L’interpolation avec doubles accolades affiche une expression. Le property binding entre crochets assigne une propriété DOM, tandis que les parenthèses écoutent un événement.",
+        "codeExamples": [{"language": "html", "title": "Trois liaisons", "code": "<h1>{{ title }}</h1>\n<button [disabled]=\"isBusy\" (click)=\"save()\">\n  Enregistrer\n</button>"}],
+        "keyPoints": ["{{ }} affiche une valeur.", "[property] lie une propriété.", "(event) écoute un événement."],
+        "commonMistakes": ["Appeler une fonction coûteuse dans le template.", "Confondre attribut HTML et propriété DOM."]
+      },
+      {
+        "id": "ng-control", "moduleId": "angular-intro", "title": "Contrôle moderne et pipes", "description": "@if, @for et transformation d’affichage.", "objective": "Construire une liste conditionnelle lisible.", "estimatedMinutes": 18, "difficulty": "Débutant", "order": 3,
+        "content": "Les blocs @if et @for contrôlent ce qui est rendu. Une expression track stable aide Angular à réutiliser le DOM. Les pipes transforment une valeur pour l’affichage sans modifier la donnée source.",
+        "codeExamples": [{"language": "html", "title": "Liste moderne", "code": "@if (courses.length) {\n  @for (course of courses; track course.id) {\n    <p>{{ course.title | titlecase }}</p>\n  }\n} @else {\n  <p>Aucun cours</p>\n}"}],
+        "keyPoints": ["Toujours choisir un track stable.", "Un pipe concerne la présentation.", "@empty peut gérer une liste vide."],
+        "commonMistakes": ["Utiliser l’index comme identité d’un élément mutable.", "Mettre de la logique métier dans un pipe."]
+      }
+    ]
+  },
+  {
+    "id": "components", "title": "Composants Angular", "description": "Composants standalone, entrées, sorties et cycle de vie.", "icon": "widgets", "color": "C2185B", "order": 4,
+    "lessons": [
+      {
+        "id": "cmp-anatomy", "moduleId": "components", "title": "Anatomie d’un composant", "description": "Décorateur, classe et template.", "objective": "Créer un composant standalone minimal.", "estimatedMinutes": 16, "difficulty": "Débutant", "order": 1,
+        "content": "Un composant associe une classe TypeScript, un template et des styles. Le décorateur @Component fournit ses métadonnées. Un composant standalone déclare directement ses dépendances dans imports.",
+        "codeExamples": [{"language": "typescript", "title": "Composant standalone", "code": "@Component({\n  selector: 'app-welcome',\n  standalone: true,\n  template: `<h2>{{ message }}</h2>`\n})\nexport class WelcomeComponent {\n  message = 'Bienvenue';\n}"}],
+        "keyPoints": ["Le selector identifie le composant.", "La classe porte l’état de vue.", "standalone simplifie les dépendances."],
+        "commonMistakes": ["Oublier d’importer une dépendance du template.", "Créer des composants trop volumineux."]
+      },
+      {
+        "id": "cmp-io", "moduleId": "components", "title": "Communication parent-enfant", "description": "Input, output et événements.", "objective": "Faire circuler les données dans un seul sens.", "estimatedMinutes": 20, "difficulty": "Intermédiaire", "order": 2,
+        "content": "Le parent transmet une donnée via une entrée et l’enfant signale une intention via une sortie. Les API modernes input() et output() rendent ces contrats explicites et typés.",
+        "codeExamples": [{"language": "typescript", "title": "Entrée et sortie", "code": "export class ProductCard {\n  product = input.required<Product>();\n  selected = output<string>();\n\n  choose() { this.selected.emit(this.product().id); }\n}"}],
+        "keyPoints": ["Les entrées descendent.", "Les événements remontent.", "Ne pas modifier une entrée dans l’enfant."],
+        "commonMistakes": ["Coupler l’enfant à son parent.", "Utiliser un service global pour une communication locale."]
+      },
+      {
+        "id": "cmp-lifecycle", "moduleId": "components", "title": "Cycle de vie et ViewChild", "description": "Réagir aux étapes de vie d’une vue.", "objective": "Choisir le bon hook et éviter les fuites.", "estimatedMinutes": 22, "difficulty": "Intermédiaire", "order": 3,
+        "content": "ngOnInit convient à l’initialisation indépendante du DOM. ngOnDestroy libère les ressources. ViewChild donne accès à un enfant ou élément rendu, mais une API déclarative reste généralement préférable.",
+        "codeExamples": [{"language": "typescript", "title": "Nettoyage automatique", "code": "export class SearchComponent {\n  private destroyRef = inject(DestroyRef);\n\n  ngOnInit() {\n    this.results$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe();\n  }\n}"}],
+        "keyPoints": ["Nettoyer les abonnements.", "Le DOM n’est pas prêt dans le constructeur.", "Préférer les flux déclaratifs."],
+        "commonMistakes": ["S’abonner sans se désabonner.", "Manipuler directement le DOM."]
+      }
+    ]
+  },
+  {
+    "id": "services", "title": "Services et injection", "description": "Logique métier, dépendances, stockage et signaux.", "icon": "hub", "color": "7B1FA2", "order": 5,
+    "lessons": [
+      {
+        "id": "svc-di", "moduleId": "services", "title": "Services et injection de dépendances", "description": "Partager une logique testable.", "objective": "Extraire une responsabilité dans un service.", "estimatedMinutes": 18, "difficulty": "Intermédiaire", "order": 1,
+        "content": "L’injection de dépendances fournit à une classe les services dont elle a besoin. providedIn root crée généralement une instance partagée. La fonction inject() permet d’obtenir une dépendance dans un contexte d’injection.",
+        "codeExamples": [{"language": "typescript", "title": "Service injectable", "code": "@Injectable({ providedIn: 'root' })\nexport class CoursesService {\n  private http = inject(HttpClient);\n  load() { return this.http.get<Course[]>('/api/courses'); }\n}"}],
+        "keyPoints": ["Dépendre d’une abstraction claire.", "Un service porte une responsabilité.", "L’injecteur contrôle la durée de vie."],
+        "commonMistakes": ["Créer manuellement un service avec new.", "Transformer chaque fonction en service."]
+      },
+      {
+        "id": "svc-signals", "moduleId": "services", "title": "Signaux et état partagé", "description": "Modéliser un état réactif simple.", "objective": "Créer un signal et une valeur calculée.", "estimatedMinutes": 20, "difficulty": "Intermédiaire", "order": 2,
+        "content": "Un signal contient une valeur réactive. computed dérive une valeur sans dupliquer l’état. update produit le nouvel état à partir du précédent. Les mutations doivent rester prévisibles.",
+        "codeExamples": [{"language": "typescript", "title": "Panier réactif", "code": "items = signal<Product[]>([]);\ntotal = computed(() =>\n  this.items().reduce((sum, item) => sum + item.price, 0)\n);\nadd(item: Product) {\n  this.items.update(items => [...items, item]);\n}"}],
+        "keyPoints": ["Appeler le signal pour lire sa valeur.", "computed dérive, il ne stocke pas.", "update évite les lectures obsolètes."],
+        "commonMistakes": ["Muter directement un tableau.", "Dupliquer une valeur calculable."]
+      },
+      {
+        "id": "svc-storage", "moduleId": "services", "title": "Stockage local", "description": "Persister prudemment des données côté client.", "objective": "Encapsuler localStorage et gérer les erreurs.", "estimatedMinutes": 15, "difficulty": "Intermédiaire", "order": 3,
+        "content": "localStorage conserve des chaînes par origine. Il convient aux préférences et petites données non sensibles. Un service centralise sérialisation, validation et gestion des versions.",
+        "codeExamples": [{"language": "typescript", "title": "Persistance sûre", "code": "save<T>(key: string, value: T): void {\n  localStorage.setItem(key, JSON.stringify(value));\n}\nread<T>(key: string): T | null {\n  const raw = localStorage.getItem(key);\n  return raw ? JSON.parse(raw) as T : null;\n}"}],
+        "keyPoints": ["JSON sérialise les objets.", "Valider les données relues.", "Ne jamais stocker un secret."],
+        "commonMistakes": ["Supposer que JSON.parse réussit toujours.", "Stocker des jetons sensibles sans réflexion."]
+      }
+    ]
+  },
+  {
+    "id": "routing-forms", "title": "Navigation et formulaires", "description": "Router, guards, formulaires réactifs et validation.", "icon": "route", "color": "6A1B9A", "order": 6,
+    "lessons": [
+      {
+        "id": "router", "moduleId": "routing-forms", "title": "Angular Router", "description": "Déclarer des routes et naviguer.", "objective": "Configurer une route paramétrée et une page 404.", "estimatedMinutes": 22, "difficulty": "Intermédiaire", "order": 1,
+        "content": "Le routeur associe une URL à un composant. Les routes sont évaluées dans l’ordre. Les paramètres décrivent une ressource et la route joker ** capture les URL inconnues.",
+        "codeExamples": [{"language": "typescript", "title": "Configuration", "code": "export const routes: Routes = [\n  { path: '', component: HomePage },\n  { path: 'courses/:id', loadComponent: () => import('./course.page') },\n  { path: '**', component: NotFoundPage }\n];"}],
+        "keyPoints": ["Mettre la route joker en dernier.", "Préférer RouterLink aux clics manuels.", "Lazy loader les écrans lourds."],
+        "commonMistakes": ["Mettre ** en premier.", "Coder l’URL en dur dans plusieurs composants."]
+      },
+      {
+        "id": "reactive-forms", "moduleId": "routing-forms", "title": "Formulaires réactifs", "description": "FormControl, FormGroup et types.", "objective": "Créer un formulaire typé.", "estimatedMinutes": 24, "difficulty": "Intermédiaire", "order": 2,
+        "content": "Un formulaire réactif est défini dans TypeScript puis relié au template. NonNullableFormBuilder simplifie les types. La valeur, la validité et les erreurs sont observables.",
+        "codeExamples": [{"language": "typescript", "title": "Formulaire de contact", "code": "form = this.fb.nonNullable.group({\n  name: ['', Validators.required],\n  email: ['', [Validators.required, Validators.email]]\n});\n\nsubmit() {\n  if (this.form.valid) console.log(this.form.getRawValue());\n}"}],
+        "keyPoints": ["Tester valid avant l’envoi.", "Afficher les erreurs après interaction.", "getRawValue inclut les champs désactivés."],
+        "commonMistakes": ["Mélanger les deux familles de formulaires.", "Afficher les erreurs avant toute interaction."]
+      },
+      {
+        "id": "guards-arrays", "moduleId": "routing-forms", "title": "Guards et formulaires dynamiques", "description": "Protéger une navigation et gérer FormArray.", "objective": "Comprendre les limites d’un guard et construire une liste de champs.", "estimatedMinutes": 25, "difficulty": "Avancé", "order": 3,
+        "content": "Un guard décide si une navigation cliente est autorisée, mais ne remplace jamais la sécurité serveur. FormArray représente un nombre variable de contrôles, utile pour des contacts ou compétences.",
+        "codeExamples": [{"language": "typescript", "title": "Guard fonctionnel", "code": "export const authGuard: CanActivateFn = () => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n  return auth.isLoggedIn() ? true : router.createUrlTree(['/login']);\n};"}],
+        "keyPoints": ["Retourner une UrlTree pour rediriger.", "La sécurité réelle reste côté serveur.", "FormArray gère des groupes répétables."],
+        "commonMistakes": ["Retourner false puis naviguer manuellement.", "Faire confiance au guard pour protéger une API."]
+      }
+    ]
+  },
+  {
+    "id": "http-rxjs", "title": "HTTP, API et RxJS", "description": "Requêtes REST, observables et opérateurs.", "icon": "cloud", "color": "4527A0", "order": 7,
+    "lessons": [
+      {
+        "id": "http", "moduleId": "http-rxjs", "title": "HttpClient et API REST", "description": "Charger, créer et modifier des ressources.", "objective": "Écrire une requête typée avec gestion d’erreur.", "estimatedMinutes": 22, "difficulty": "Intermédiaire", "order": 1,
+        "content": "HttpClient retourne des Observable froids : la requête part lors de l’abonnement. Le type générique décrit la réponse attendue mais ne la valide pas à l’exécution. Les erreurs doivent être transformées en états compréhensibles.",
+        "codeExamples": [{"language": "typescript", "title": "GET typé", "code": "loadJobs(): Observable<Job[]> {\n  return this.http.get<Job[]>('/api/jobs').pipe(\n    catchError(error => {\n      console.error(error);\n      return of([]);\n    })\n  );\n}"}],
+        "keyPoints": ["HttpClient retourne un Observable.", "Typer n’est pas valider.", "Traiter chargement, succès, vide et erreur."],
+        "commonMistakes": ["S’abonner dans plusieurs couches.", "Avaler toutes les erreurs sans journalisation."]
+      },
+      {
+        "id": "rxjs", "moduleId": "http-rxjs", "title": "Observable et opérateurs RxJS", "description": "Composer des flux asynchrones.", "objective": "Choisir map, filter et switchMap.", "estimatedMinutes": 28, "difficulty": "Avancé", "order": 2,
+        "content": "Un Observable peut émettre plusieurs valeurs. map transforme, filter sélectionne et switchMap remplace un travail en cours par le plus récent. C’est idéal pour une recherche où une ancienne réponse ne doit pas écraser la nouvelle.",
+        "codeExamples": [{"language": "typescript", "title": "Recherche réactive", "code": "results$ = this.query.valueChanges.pipe(\n  debounceTime(300),\n  distinctUntilChanged(),\n  switchMap(query => this.api.search(query))\n);"}],
+        "keyPoints": ["switchMap annule l’abonnement précédent.", "debounceTime calme les saisies rapides.", "AsyncPipe gère l’abonnement de vue."],
+        "commonMistakes": ["Imbriquer des subscribe.", "Utiliser mergeMap quand seul le dernier résultat compte."]
+      },
+      {
+        "id": "interceptors", "moduleId": "http-rxjs", "title": "Interceptors et authentification", "description": "Enrichir et observer les requêtes.", "objective": "Ajouter un token sans muter la requête.", "estimatedMinutes": 24, "difficulty": "Avancé", "order": 3,
+        "content": "Un interceptor intercepte les requêtes et réponses. Les requêtes sont immuables : clone permet d’ajouter un en-tête. Un token ne doit être envoyé qu’aux origines de confiance.",
+        "codeExamples": [{"language": "typescript", "title": "Interceptor fonctionnel", "code": "export const authInterceptor: HttpInterceptorFn = (req, next) => {\n  const token = inject(AuthService).token();\n  const secured = token ? req.clone({\n    setHeaders: { Authorization: `Bearer ${token}` }\n  }) : req;\n  return next(secured);\n};"}],
+        "keyPoints": ["Cloner la requête.", "Limiter les destinations du token.", "Centraliser les erreurs transversales."],
+        "commonMistakes": ["Envoyer le token à une URL tierce.", "Faire toute la logique métier dans l’interceptor."]
+      }
+    ]
+  },
+  {
+    "id": "advanced", "title": "Angular avancé", "description": "Architecture, performance, tests, sécurité et production.", "icon": "rocket", "color": "B71C1C", "order": 8,
+    "lessons": [
+      {
+        "id": "arch", "moduleId": "advanced", "title": "Architecture d’application", "description": "Découper par fonctionnalités et responsabilités.", "objective": "Proposer des frontières de modules cohérentes.", "estimatedMinutes": 28, "difficulty": "Avancé", "order": 1,
+        "content": "Une architecture feature-first regroupe ce qui évolue ensemble. Les composants de présentation restent simples, tandis que les services orchestrent les cas d’usage. Les frontières explicites limitent les dépendances accidentelles.",
+        "codeExamples": [{"language": "text", "title": "Découpage", "code": "src/app/\n  core/\n  shared/\n  features/\n    applications/\n      data-access/\n      ui/\n      applications.routes.ts"}],
+        "keyPoints": ["Regrouper par fonctionnalité.", "Rendre les dépendances orientées.", "Éviter un dossier shared fourre-tout."],
+        "commonMistakes": ["Découper uniquement par type technique.", "Créer des abstractions avant d’avoir un besoin."]
+      },
+      {
+        "id": "performance-tests", "moduleId": "advanced", "title": "Performance et tests", "description": "Change detection, lazy loading et tests ciblés.", "objective": "Mesurer avant d’optimiser et tester les comportements.", "estimatedMinutes": 30, "difficulty": "Avancé", "order": 2,
+        "content": "La performance commence par une mesure. Des identités stables, le chargement différé et des calculs mémorisés réduisent le travail. Les tests doivent vérifier un comportement observable, pas les détails internes.",
+        "codeExamples": [{"language": "typescript", "title": "Test de composant", "code": "it('affiche le total', () => {\n  fixture.componentRef.setInput('items', [{ price: 20 }]);\n  fixture.detectChanges();\n  expect(fixture.nativeElement.textContent).toContain('20 €');\n});"}],
+        "keyPoints": ["Mesurer avec les outils du navigateur.", "Tester le contrat public.", "Lazy loader aux bonnes frontières."],
+        "commonMistakes": ["Optimiser sans profilage.", "Tester les méthodes privées."]
+      },
+      {
+        "id": "production", "moduleId": "advanced", "title": "Sécurité et production", "description": "Accessibilité, build et déploiement.", "objective": "Préparer une livraison robuste.", "estimatedMinutes": 30, "difficulty": "Avancé", "order": 3,
+        "content": "Angular échappe les interpolations par défaut, mais une donnée non fiable ne doit jamais devenir du HTML arbitraire. L’accessibilité repose sur le HTML sémantique, le clavier et des libellés explicites. Le build de production doit être testé dans les mêmes conditions que l’hébergement.",
+        "codeExamples": [{"language": "bash", "title": "Construire", "code": "ng test\nng build --configuration production\n# Servir dist/ avec le fallback vers index.html"}],
+        "keyPoints": ["Ne pas contourner la sanitization.", "Tester clavier et lecteur d’écran.", "Configurer le fallback du routeur."],
+        "commonMistakes": ["Faire confiance aux données utilisateur.", "Oublier les règles de réécriture en production."]
+      }
+    ]
+  }
+]

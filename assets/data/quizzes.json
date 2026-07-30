@@ -1,0 +1,59 @@
+{
+  "web": [
+    {"id":"wq1","question":"Quel langage structure une page ?","options":["HTML","CSS","SQL","Dart"],"correctIndex":0,"explanation":"HTML décrit la structure sémantique."},
+    {"id":"wq2","question":"Quelle déclaration empêche la réassignation ?","options":["let","const","var","set"],"correctIndex":1,"explanation":"const interdit de réassigner la variable."},
+    {"id":"wq3","question":"Quelle méthode sélectionne certains éléments ?","options":["map","filter","join","push"],"correctIndex":1,"explanation":"filter conserve les éléments qui passent le prédicat."},
+    {"id":"wq4","question":"Une Promise représente…","options":["Un résultat futur","Une balise","Un style","Une classe CSS"],"correctIndex":0,"explanation":"Une Promise finira en succès ou en erreur."},
+    {"id":"wq5","question":"Quel mot-clé expose une valeur d’un module ?","options":["public","export","open","share"],"correctIndex":1,"explanation":"export rend une valeur importable."}
+  ],
+  "typescript": [
+    {"id":"tq1","question":"TypeScript produit finalement…","options":["Du JavaScript","Du Java","Du HTML","Du bytecode JVM"],"correctIndex":0,"explanation":"Le compilateur émet du JavaScript."},
+    {"id":"tq2","question":"Quel type est préférable à any pour une donnée inconnue ?","options":["unknown","void","never","null"],"correctIndex":0,"explanation":"unknown impose un contrôle avant usage."},
+    {"id":"tq3","question":"Quel symbole forme une union ?","options":["|","&","?","=>"],"correctIndex":0,"explanation":"La barre verticale sépare les membres d’une union."},
+    {"id":"tq4","question":"Une interface décrit…","options":["La forme d’une valeur","Une requête réseau","Le DOM","Un build"],"correctIndex":0,"explanation":"Elle définit un contrat structurel."},
+    {"id":"tq5","question":"Dans Array<T>, T est…","options":["Un paramètre de type","Une fonction","Un décorateur","Un test"],"correctIndex":0,"explanation":"T sera remplacé par le type des éléments."}
+  ],
+  "angular-intro": [
+    {"id":"nq1","question":"Quelle commande crée un workspace ?","options":["ng new","ng serve","ng test","ng add-route"],"correctIndex":0,"explanation":"ng new initialise un projet."},
+    {"id":"nq2","question":"Quelle syntaxe écoute un événement ?","options":["(click)","[click]","{{click}}","@click"],"correctIndex":0,"explanation":"Les parenthèses désignent un event binding."},
+    {"id":"nq3","question":"Quelle syntaxe lie une propriété ?","options":["[disabled]","(disabled)","{{disabled:}}","#disabled"],"correctIndex":0,"explanation":"Les crochets créent un property binding."},
+    {"id":"nq4","question":"Quel bloc affiche conditionnellement ?","options":["@if","@map","@pipe","@component"],"correctIndex":0,"explanation":"@if est le contrôle conditionnel moderne."},
+    {"id":"nq5","question":"Un pipe sert surtout à…","options":["Transformer l’affichage","Modifier la base","Créer une route","Compiler"],"correctIndex":0,"explanation":"Un pipe prépare une valeur pour la vue."}
+  ],
+  "components": [
+    {"id":"cq1","question":"Le selector sert à…","options":["Utiliser le composant dans un template","Appeler une API","Créer une table","Lancer les tests"],"correctIndex":0,"explanation":"Le selector est le nom de l’élément composant."},
+    {"id":"cq2","question":"Une entrée va généralement…","options":["Du parent vers l’enfant","De l’enfant vers le parent","Du serveur au CSS","Du test au build"],"correctIndex":0,"explanation":"Les données descendent via les entrées."},
+    {"id":"cq3","question":"Une sortie transmet…","options":["Un événement","Un style","Un module npm","Un fichier"],"correctIndex":0,"explanation":"La sortie émet une intention de l’enfant."},
+    {"id":"cq4","question":"Quel hook suit la création de la vue ?","options":["ngAfterViewInit","ngOnDestroy","ngOnChanges uniquement","constructor"],"correctIndex":0,"explanation":"ngAfterViewInit intervient lorsque la vue est initialisée."},
+    {"id":"cq5","question":"Un composant standalone déclare ses dépendances dans…","options":["imports","providersOnly","package.json","styles"],"correctIndex":0,"explanation":"imports liste les dépendances de template."}
+  ],
+  "services": [
+    {"id":"sq1","question":"Quel décorateur marque un service injectable ?","options":["@Injectable","@Component","@Output","@PipeOnly"],"correctIndex":0,"explanation":"@Injectable configure le service pour l’injection."},
+    {"id":"sq2","question":"providedIn root crée généralement…","options":["Une instance partagée","Une page HTML","Un test","Un formulaire"],"correctIndex":0,"explanation":"Le service vit dans l’injecteur racine."},
+    {"id":"sq3","question":"Comment lit-on un signal s nommé s ?","options":["s()","s.value","await s","read s"],"correctIndex":0,"explanation":"Un signal se lit en l’appelant."},
+    {"id":"sq4","question":"computed est destiné à…","options":["Une valeur dérivée","Une requête POST","Une route","Un style"],"correctIndex":0,"explanation":"computed dérive automatiquement une valeur."},
+    {"id":"sq5","question":"localStorage conserve…","options":["Des chaînes","N’importe quel objet natif","Des mots de passe sûrs","Des fonctions"],"correctIndex":0,"explanation":"Les objets doivent être sérialisés."}
+  ],
+  "routing-forms": [
+    {"id":"rfq1","question":"Quel service expose la route active ?","options":["ActivatedRoute","HttpClient","Renderer2","FormBuilder"],"correctIndex":0,"explanation":"ActivatedRoute donne paramètres et données."},
+    {"id":"rfq2","question":"La route ** doit être placée…","options":["En dernier","En premier","Dans index.html","Dans CSS"],"correctIndex":0,"explanation":"Sinon elle capture toutes les URL."},
+    {"id":"rfq3","question":"Quel objet groupe des contrôles ?","options":["FormGroup","RouterGroup","ControlArrayOnly","NgModelGroup exclusivement"],"correctIndex":0,"explanation":"FormGroup agrège valeur et validité."},
+    {"id":"rfq4","question":"Quel validateur vérifie un e-mail ?","options":["Validators.email","Validators.mailbox","EmailPipe","HttpEmail"],"correctIndex":0,"explanation":"Validators.email contrôle le format."},
+    {"id":"rfq5","question":"Un guard remplace-t-il les autorisations serveur ?","options":["Non","Oui","Seulement sur mobile","Seulement en production"],"correctIndex":0,"explanation":"Le client est contrôlé par l’utilisateur."}
+  ],
+  "http-rxjs": [
+    {"id":"hq1","question":"Quelle méthode lit une ressource REST ?","options":["GET","POST","DELETE","PATCH"],"correctIndex":0,"explanation":"GET récupère une représentation."},
+    {"id":"hq2","question":"Quel opérateur espace une saisie rapide ?","options":["debounceTime","map","tap","of"],"correctIndex":0,"explanation":"debounceTime attend une période sans émission."},
+    {"id":"hq3","question":"Quel opérateur annule la recherche précédente ?","options":["switchMap","concatMap","reduce","delayWhenOnly"],"correctIndex":0,"explanation":"switchMap bascule vers le dernier flux."},
+    {"id":"hq4","question":"AsyncPipe gère notamment…","options":["L’abonnement et le désabonnement","La base SQL","Le build npm","Les styles globaux"],"correctIndex":0,"explanation":"AsyncPipe relie proprement un flux au template."},
+    {"id":"hq5","question":"Pour modifier une HttpRequest, il faut…","options":["La cloner","La muter directement","La convertir en signal","Recharger la page"],"correctIndex":0,"explanation":"Les requêtes sont immuables."}
+  ],
+  "advanced": [
+    {"id":"aq1","question":"Feature-first regroupe par…","options":["Fonctionnalité","Extension de fichier","Auteur","Date"],"correctIndex":0,"explanation":"Les éléments qui évoluent ensemble restent proches."},
+    {"id":"aq2","question":"Avant d’optimiser, il faut…","options":["Mesurer","Tout mémoriser","Tout réécrire","Supprimer RxJS"],"correctIndex":0,"explanation":"La mesure identifie le vrai coût."},
+    {"id":"aq3","question":"Un bon test vérifie…","options":["Le comportement public","Les méthodes privées","Les noms locaux","Les commentaires"],"correctIndex":0,"explanation":"Le comportement est le contrat stable."},
+    {"id":"aq4","question":"Angular échappe par défaut…","options":["Les interpolations","Toutes les API","Tous les fichiers","Les routes serveur"],"correctIndex":0,"explanation":"Cette protection réduit le risque XSS."},
+    {"id":"aq5","question":"Le fallback SPA renvoie généralement…","options":["index.html","package.json","styles.css","404.json"],"correctIndex":0,"explanation":"Le routeur client reprend ensuite la navigation."}
+  ]
+}
+

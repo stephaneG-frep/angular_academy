@@ -1,0 +1,61 @@
+{
+  "@@locale": "en",
+  "appTitle": "Angular Academy",
+  "home": "Home",
+  "learningPath": "Learning path",
+  "practice": "Practice",
+  "projects": "Projects",
+  "progress": "Progress",
+  "progressShort": "Progress",
+  "settings": "Settings",
+  "settingsShort": "Options",
+  "hello": "Hello 👋",
+  "readyToProgress": "Ready to make progress?",
+  "continuePath": "CONTINUE YOUR PATH",
+  "continueLabel": "Continue",
+  "pointsXp": "XP points",
+  "currentStreak": "current streak",
+  "level": "Level {level}",
+  "@level": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "lessonsCompleted": "lessons completed",
+  "dailyGoal": "Today's goal",
+  "minutesGoal": "{current} / {goal} minutes",
+  "@minutesGoal": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "goal": {"type": "int"}
+    }
+  },
+  "recentActivity": "Recent activity",
+  "seeAll": "See all",
+  "favorites": "Favorites",
+  "glossary": "Glossary",
+  "globalSearch": "Global search",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "light": "Light",
+  "dark": "Dark",
+  "automatic": "Auto",
+  "learning": "Learning",
+  "language": "Interface language",
+  "dailyReminder": "Learning reminder",
+  "dailyReminderDescription": "Local notification, even while offline",
+  "exportProgress": "Export progress",
+  "importProgress": "Import progress",
+  "about": "About",
+  "welcomeTitle": "Welcome to Angular Academy",
+  "welcomeDescription": "Learn Angular at your own pace, even while offline.",
+  "progressivePath": "A progressive learning path",
+  "progressivePathDescription": "Eight modules guide you from Web and TypeScript fundamentals to advanced Angular.",
+  "practiceTitle": "Learn by doing",
+  "practiceDescription": "Exercises, quizzes and projects turn each concept into a practical skill.",
+  "startingPoint": "Your starting point",
+  "startingPointDescription": "Choose your current experience to personalize the learning path.",
+  "continueOnboarding": "Continue",
+  "skip": "Skip",
+  "startLearning": "Start learning"
+}

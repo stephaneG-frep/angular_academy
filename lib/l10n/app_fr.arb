@@ -1,0 +1,61 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Angular Academy",
+  "home": "Accueil",
+  "learningPath": "Parcours",
+  "practice": "Pratique",
+  "projects": "Projets",
+  "progress": "Progression",
+  "progressShort": "Progrès",
+  "settings": "Réglages",
+  "settingsShort": "Options",
+  "hello": "Bonjour 👋",
+  "readyToProgress": "Prêt à progresser ?",
+  "continuePath": "CONTINUER LE PARCOURS",
+  "continueLabel": "Continuer",
+  "pointsXp": "points XP",
+  "currentStreak": "série actuelle",
+  "level": "Niveau {level}",
+  "@level": {
+    "placeholders": {
+      "level": {"type": "int"}
+    }
+  },
+  "lessonsCompleted": "leçons terminées",
+  "dailyGoal": "Votre objectif du jour",
+  "minutesGoal": "{current} / {goal} minutes",
+  "@minutesGoal": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "goal": {"type": "int"}
+    }
+  },
+  "recentActivity": "Activité récente",
+  "seeAll": "Voir tout",
+  "favorites": "Favoris",
+  "glossary": "Glossaire",
+  "globalSearch": "Recherche globale",
+  "appearance": "Apparence",
+  "theme": "Thème",
+  "light": "Clair",
+  "dark": "Sombre",
+  "automatic": "Auto",
+  "learning": "Apprentissage",
+  "language": "Langue de l’interface",
+  "dailyReminder": "Rappel d’apprentissage",
+  "dailyReminderDescription": "Notification locale, même sans connexion",
+  "exportProgress": "Exporter la progression",
+  "importProgress": "Importer la progression",
+  "about": "À propos",
+  "welcomeTitle": "Bienvenue dans Angular Academy",
+  "welcomeDescription": "Apprenez Angular en français, à votre rythme et même hors connexion.",
+  "progressivePath": "Un parcours progressif",
+  "progressivePathDescription": "Huit modules vous guident du Web et de TypeScript jusqu’à Angular avancé.",
+  "practiceTitle": "Apprendre en pratiquant",
+  "practiceDescription": "Exercices, quiz et projets transforment chaque notion en compétence.",
+  "startingPoint": "Votre point de départ",
+  "startingPointDescription": "Choisissez votre expérience actuelle pour personnaliser le parcours.",
+  "continueOnboarding": "Continuer",
+  "skip": "Passer",
+  "startLearning": "Commencer mon apprentissage"
+}
