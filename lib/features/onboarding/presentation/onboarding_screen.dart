@@ -74,71 +74,88 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   final item = pages[index];
                   return Semantics(
                     label: 'Étape ${index + 1} sur ${pages.length}',
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(28, 16, 28, 20),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 132,
-                            height: 132,
-                            decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFFDD0031), Color(0xFF6A1B9A)],
-                              ),
-                              borderRadius: BorderRadius.circular(38),
-                            ),
-                            child: Icon(
-                              item.icon,
-                              color: Colors.white,
-                              size: 66,
-                            ),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(28, 16, 28, 20),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight - 36,
                           ),
-                          const SizedBox(height: 36),
-                          Text(
-                            item.title,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineMedium
-                                ?.copyWith(fontWeight: FontWeight.w800),
-                          ),
-                          const SizedBox(height: 14),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 520),
-                            child: Text(
-                              item.text,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyLarge,
-                            ),
-                          ),
-                          if (index == 3) ...[
-                            const SizedBox(height: 28),
-                            ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 420),
-                              child: DropdownButtonFormField<String>(
-                                initialValue: _level,
-                                decoration: const InputDecoration(
-                                  labelText: 'Niveau initial',
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: 132,
+                                height: 132,
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFFDD0031),
+                                      Color(0xFF6A1B9A),
+                                    ],
+                                  ),
+                                  borderRadius: BorderRadius.circular(38),
                                 ),
-                                items:
-                                    const [
-                                          'Grand débutant',
-                                          'Notions de JavaScript',
-                                          'Notions de TypeScript',
-                                          'Déjà utilisé Angular',
-                                        ]
-                                        .map(
-                                          (level) => DropdownMenuItem(
-                                            value: level,
-                                            child: Text(level),
-                                          ),
-                                        )
-                                        .toList(),
-                                onChanged: (value) =>
-                                    setState(() => _level = value ?? _level),
+                                child: Icon(
+                                  item.icon,
+                                  color: Colors.white,
+                                  size: 66,
+                                ),
                               ),
-                            ),
-                          ],
-                        ],
+                              const SizedBox(height: 36),
+                              Text(
+                                item.title,
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium
+                                    ?.copyWith(fontWeight: FontWeight.w800),
+                              ),
+                              const SizedBox(height: 14),
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 520,
+                                ),
+                                child: Text(
+                                  item.text,
+                                  textAlign: TextAlign.center,
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
+                              ),
+                              if (index == 3) ...[
+                                const SizedBox(height: 28),
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 420,
+                                  ),
+                                  child: DropdownButtonFormField<String>(
+                                    initialValue: _level,
+                                    decoration: const InputDecoration(
+                                      labelText: 'Niveau initial',
+                                    ),
+                                    items:
+                                        const [
+                                              'Grand débutant',
+                                              'Notions de JavaScript',
+                                              'Notions de TypeScript',
+                                              'Déjà utilisé Angular',
+                                            ]
+                                            .map(
+                                              (level) => DropdownMenuItem(
+                                                value: level,
+                                                child: Text(level),
+                                              ),
+                                            )
+                                            .toList(),
+                                    onChanged: (value) => setState(
+                                      () => _level = value ?? _level,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   );

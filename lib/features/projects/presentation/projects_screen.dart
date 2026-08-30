@@ -35,8 +35,8 @@ class ProjectsScreen extends ConsumerWidget {
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Huit projets progressifs, du compteur au JobTracker complet.',
+                    Text(
+                      '${data.projects.length} projets progressifs, des premiers composants aux applications complètes.',
                     ),
                   ],
                 ),

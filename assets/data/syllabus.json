@@ -3,40 +3,57 @@
     "Introduction au développement web", "HTML essentiel", "CSS essentiel",
     "Bases de JavaScript", "Variables et types", "Conditions", "Boucles",
     "Fonctions", "Tableaux et objets", "Programmation asynchrone",
-    "Modules JavaScript", "Introduction à TypeScript"
+    "Modules JavaScript", "Introduction à TypeScript",
+    "DOM et gestion des événements", "Fetch API et gestion des réponses",
+    "Stockage navigateur et sérialisation JSON", "Accessibilité web et ARIA",
+    "npm, scripts et dépendances"
   ],
   "typescript": [
     "Pourquoi TypeScript", "Installation et configuration", "Types primitifs",
     "Tableaux et tuples", "Interfaces", "Types personnalisés",
     "Fonctions typées", "Classes", "Héritage", "Génériques", "Enums",
-    "Types union", "Types optionnels", "Bonnes pratiques TypeScript"
+    "Types union", "Types optionnels", "Bonnes pratiques TypeScript",
+    "Narrowing et gardes de type", "Types utilitaires Partial Pick et Omit",
+    "keyof typeof et accès indexé", "Opérateur satisfies et assertions",
+    "Configuration stricte avec tsconfig"
   ],
   "angular-intro": [
     "Qu’est-ce qu’Angular", "Angular et les autres frameworks",
     "Installation de Node.js", "Angular CLI", "Création d’un projet",
     "Structure d’un projet Angular", "Lancement du serveur", "Premier composant",
     "Templates", "Interpolation", "Property binding", "Event binding",
-    "Two-way binding", "Directives de contrôle modernes", "Pipes"
+    "Two-way binding", "Directives de contrôle modernes", "Pipes",
+    "Variables et références de template", "Styles de composants et encapsulation",
+    "Gestion des classes et styles dynamiques", "Débogage avec Angular DevTools",
+    "Vues différées avec @defer"
   ],
   "components": [
     "Anatomie d’un composant", "Création avec Angular CLI",
     "Composants standalone", "Propriétés", "Méthodes",
     "Communication parent-enfant", "Input", "Output", "EventEmitter",
     "Références de template", "Projection de contenu", "Cycle de vie",
-    "ViewChild", "Composants réutilisables"
+    "ViewChild", "Composants réutilisables",
+    "Signal inputs et fonction output", "Liaison bidirectionnelle avec model",
+    "Host binding et host listeners", "Composants dynamiques",
+    "ContentChild et requêtes de contenu"
   ],
   "services": [
     "Pourquoi utiliser un service", "Création d’un service",
     "Injection de dépendances", "Provider", "Partage de données", "Singleton",
     "Séparation de la logique métier", "Stockage local", "Signaux Angular",
-    "État partagé"
+    "État partagé", "InjectionToken et configuration typée",
+    "Hiérarchie des injecteurs", "Effects et synchronisation des signaux",
+    "Façades et stores de fonctionnalités", "Gestion centralisée des erreurs"
   ],
   "routing-forms": [
     "Angular Router", "Définition des routes", "RouterLink",
     "Paramètres de route", "Routes enfants", "Routes protégées", "Guard",
     "Lazy loading", "Page 404", "Formulaires template-driven",
     "Formulaires réactifs", "FormControl", "FormGroup", "Validators",
-    "Messages d’erreur", "FormArray", "Formulaires dynamiques"
+    "Messages d’erreur", "FormArray", "Formulaires dynamiques",
+    "Formulaires strictement typés", "Validateurs personnalisés",
+    "Validation croisée entre champs", "Resolvers et données de route",
+    "Titres et métadonnées de navigation"
   ],
   "http-rxjs": [
     "Introduction aux API REST", "HttpClient", "Requête GET", "Requête POST",
@@ -44,7 +61,9 @@
     "État de chargement", "Introduction à RxJS", "Observable", "Subscription",
     "Subject", "BehaviorSubject", "Pipe", "Map", "Filter", "SwitchMap",
     "DebounceTime", "Async Pipe", "Interceptors",
-    "Authentification par token"
+    "Authentification par token", "CatchError Retry et Finalize",
+    "CombineLatest ForkJoin et Zip", "ConcatMap MergeMap et ExhaustMap",
+    "ShareReplay et mise en cache", "TakeUntilDestroyed et nettoyage automatique"
   ],
   "advanced": [
     "Architecture d’une application", "Smart et dumb components",
@@ -53,6 +72,8 @@
     "Tests de composants", "Tests de services", "Sécurité",
     "Protection contre les injections", "Accessibilité", "Responsive design",
     "Build de production", "Variables d’environnement", "Déploiement",
-    "Bonnes pratiques professionnelles"
+    "Bonnes pratiques professionnelles", "Rendu serveur SSR et hydratation",
+    "Angular sans Zone.js", "PWA et service worker",
+    "Internationalisation et localisation", "CI CD et analyse de qualité"
   ]
 }

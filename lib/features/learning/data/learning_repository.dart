@@ -180,6 +180,234 @@ class LearningRepository {
   }
 
   (String, String) _exampleFor(String topic, String moduleId) {
+    if (topic.contains('dom et')) {
+      return (
+        'javascript',
+        "const button = document.querySelector('button');\nbutton?.addEventListener('click', event => {\n  console.log(event.currentTarget);\n});",
+      );
+    }
+    if (topic.contains('fetch api')) {
+      return (
+        'javascript',
+        "const response = await fetch('/api/courses');\nif (!response.ok) throw new Error(`HTTP \${response.status}`);\nconst courses = await response.json();",
+      );
+    }
+    if (topic.contains('stockage navigateur')) {
+      return (
+        'javascript',
+        "localStorage.setItem('settings', JSON.stringify(settings));\nconst saved = JSON.parse(localStorage.getItem('settings') ?? '{}');",
+      );
+    }
+    if (topic.contains('accessibilité web')) {
+      return (
+        'html',
+        '<label for="email">Adresse e-mail</label>\n<input id="email" type="email" autocomplete="email">\n<button type="submit">S’inscrire</button>',
+      );
+    }
+    if (topic.contains('npm')) {
+      return (
+        'json',
+        '"scripts": {\n  "start": "ng serve",\n  "test": "ng test --watch=false",\n  "build": "ng build"\n}',
+      );
+    }
+    if (topic.contains('narrowing')) {
+      return (
+        'typescript',
+        "function label(value: string | number) {\n  return typeof value === 'string' ? value.trim() : value.toFixed(0);\n}",
+      );
+    }
+    if (topic.contains('types utilitaires')) {
+      return (
+        'typescript',
+        'type CourseDraft = Partial<Course>;\ntype CourseCard = Pick<Course, \'id\' | \'title\'>;\ntype PublicUser = Omit<User, \'password\'>;',
+      );
+    }
+    if (topic.contains('keyof')) {
+      return (
+        'typescript',
+        'function read<T, K extends keyof T>(item: T, key: K): T[K] {\n  return item[key];\n}',
+      );
+    }
+    if (topic.contains('satisfies')) {
+      return (
+        'typescript',
+        "const routes = { home: '/', courses: '/courses' } satisfies Record<string, `/\${string}`>;",
+      );
+    }
+    if (topic.contains('tsconfig')) {
+      return (
+        'json',
+        '"compilerOptions": {\n  "strict": true,\n  "noUncheckedIndexedAccess": true,\n  "noImplicitOverride": true\n}',
+      );
+    }
+    if (topic.contains('références de template')) {
+      return (
+        'html',
+        '<input #query type="search">\n<button (click)="search(query.value)">Rechercher</button>',
+      );
+    }
+    if (topic.contains('encapsulation')) {
+      return (
+        'typescript',
+        "@Component({\n  selector: 'app-card',\n  templateUrl: './card.html',\n  styleUrl: './card.scss',\n  encapsulation: ViewEncapsulation.Emulated\n})",
+      );
+    }
+    if (topic.contains('classes et styles')) {
+      return (
+        'html',
+        '<article [class.selected]="selected()" [style.opacity]="disabled() ? 0.5 : 1">\n  {{ title() }}\n</article>',
+      );
+    }
+    if (topic.contains('devtools')) {
+      return (
+        'text',
+        '1. Ouvrir Angular DevTools\n2. Inspecter l’arbre des composants\n3. Profiler une interaction\n4. Comparer les cycles mesurés',
+      );
+    }
+    if (topic.contains('@defer')) {
+      return (
+        'html',
+        '@defer (on viewport) {\n  <app-heavy-chart />\n} @placeholder {\n  <app-chart-skeleton />\n}',
+      );
+    }
+    if (topic.contains('signal inputs')) {
+      return (
+        'typescript',
+        'course = input.required<Course>();\nselected = output<string>();\nselect() { this.selected.emit(this.course().id); }',
+      );
+    }
+    if (topic.contains('avec model')) {
+      return (
+        'typescript',
+        'value = model(0);\nincrement() { this.value.update(current => current + 1); }\n// Parent : <app-counter [(value)]="count" />',
+      );
+    }
+    if (topic.contains('host binding')) {
+      return (
+        'typescript',
+        "@Component({\n  host: { '[class.active]': 'active()', '(keydown.enter)': 'select()' }\n})",
+      );
+    }
+    if (topic.contains('composants dynamiques')) {
+      return (
+        'typescript',
+        'const ref = this.container.createComponent(AlertComponent);\nref.setInput(\'message\', \'Cours terminé\');\nref.instance.closed.subscribe(() => ref.destroy());',
+      );
+    }
+    if (topic.contains('contentchild')) {
+      return (
+        'typescript',
+        'header = contentChild.required(CardHeader);\nheaders = contentChildren(CardHeader);\n// Les requêtes lisent le contenu projeté par le parent.',
+      );
+    }
+    if (topic.contains('injectiontoken')) {
+      return (
+        'typescript',
+        "export const API_CONFIG = new InjectionToken<ApiConfig>('api.config');\nproviders: [{ provide: API_CONFIG, useValue: environment.api }]",
+      );
+    }
+    if (topic.contains('hiérarchie des injecteurs')) {
+      return (
+        'typescript',
+        "export const routes: Routes = [{\n  path: 'admin',\n  providers: [AdminStore],\n  loadChildren: () => import('./admin/routes')\n}];",
+      );
+    }
+    if (topic.contains('effects')) {
+      return (
+        'typescript',
+        "effect(() => {\n  localStorage.setItem('theme', this.theme());\n});\nsummary = computed(() => `\${this.items().length} éléments`);",
+      );
+    }
+    if (topic.contains('façades')) {
+      return (
+        'typescript',
+        'export class CoursesFacade {\n  private api = inject(CoursesApi);\n  readonly courses = toSignal(this.api.load(), { initialValue: [] });\n}',
+      );
+    }
+    if (topic.contains('centralisée des erreurs')) {
+      return (
+        'typescript',
+        "return next(req).pipe(catchError(error => {\n  this.notifications.error('Action impossible');\n  return throwError(() => error);\n}));",
+      );
+    }
+    if (topic.contains('validation croisée')) {
+      return (
+        'typescript',
+        'const passwordsMatch: ValidatorFn = group =>\n  group.value.password === group.value.confirmPassword\n    ? null : { passwordMismatch: true };',
+      );
+    }
+    if (topic.contains('resolver')) {
+      return (
+        'typescript',
+        'export const courseResolver: ResolveFn<Course> = route =>\n  inject(CoursesApi).get(route.paramMap.get(\'id\')!);',
+      );
+    }
+    if (topic.contains('métadonnées de navigation')) {
+      return (
+        'typescript',
+        "{ path: 'courses/:id', title: courseTitleResolver, component: CoursePage }",
+      );
+    }
+    if (topic.contains('catcherror')) {
+      return (
+        'typescript',
+        'return this.api.load().pipe(\n  retry({ count: 2, delay: 500 }),\n  catchError(() => of([])),\n  finalize(() => this.loading.set(false))\n);',
+      );
+    }
+    if (topic.contains('combinelatest')) {
+      return (
+        'typescript',
+        'vm\$ = combineLatest([this.courses\$, this.filter\$]).pipe(\n  map(([courses, filter]) => courses.filter(course => course.level === filter))\n);',
+      );
+    }
+    if (topic.contains('concatmap')) {
+      return (
+        'typescript',
+        '// Recherche : switchMap\n// Sauvegardes ordonnées : concatMap\n// Parallèle : mergeMap\n// Anti-double-clic : exhaustMap',
+      );
+    }
+    if (topic.contains('sharereplay')) {
+      return (
+        'typescript',
+        'courses\$ = this.http.get<Course[]>(\'/api/courses\').pipe(\n  shareReplay({ bufferSize: 1, refCount: true })\n);',
+      );
+    }
+    if (topic.contains('takeuntildestroyed')) {
+      return (
+        'typescript',
+        'private destroyRef = inject(DestroyRef);\nthis.source\$.pipe(\n  takeUntilDestroyed(this.destroyRef)\n).subscribe();',
+      );
+    }
+    if (topic.contains('ssr') || topic.contains('hydratation')) {
+      return (
+        'typescript',
+        'export const appConfig: ApplicationConfig = {\n  providers: [provideClientHydration(withEventReplay())]\n};',
+      );
+    }
+    if (topic.contains('zone.js')) {
+      return (
+        'typescript',
+        'bootstrapApplication(AppComponent, {\n  providers: [provideZonelessChangeDetection()]\n});',
+      );
+    }
+    if (topic.contains('pwa')) {
+      return (
+        'bash',
+        'ng add @angular/pwa\nng build\n# Tester manifest et cache hors connexion sur un serveur HTTPS',
+      );
+    }
+    if (topic.contains('internationalisation')) {
+      return (
+        'html',
+        '<h1 i18n="Titre de bienvenue|Accueil principal">Bienvenue</h1>\n<p i18n>Vous avez terminé {{ count }} leçons.</p>',
+      );
+    }
+    if (topic.contains('ci cd')) {
+      return (
+        'bash',
+        'npm ci\nnpm run lint\nnpm test -- --watch=false\nnpm run build\n# Publier uniquement après succès des contrôles',
+      );
+    }
     if (topic.contains('html')) {
       return (
         'html',

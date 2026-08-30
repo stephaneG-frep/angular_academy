@@ -5,4 +5,3 @@ linter:
     always_use_package_imports: false
     prefer_single_quotes: true
     use_super_parameters: true
-

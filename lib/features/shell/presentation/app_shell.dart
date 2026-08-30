@@ -55,8 +55,12 @@ class AppShell extends ConsumerWidget {
       strings.progressShort,
       strings.settingsShort,
     ];
-    final width = MediaQuery.sizeOf(context).width;
-    if (width < Breakpoints.mobile) {
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    // A phone in landscape can be wider than the mobile breakpoint while
+    // still being too short for six NavigationRail destinations and the logo.
+    final useBottomNavigation = width < Breakpoints.mobile || size.height < 600;
+    if (useBottomNavigation) {
       return Scaffold(
         body: navigationShell,
         bottomNavigationBar: NavigationBar(
