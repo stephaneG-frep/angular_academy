@@ -1,3 +1,5 @@
+import 'dart:math';
+
 class CourseModule {
   const CourseModule({
     required this.id,
@@ -162,6 +164,20 @@ class QuizQuestion {
   final List<String> options;
   final int correctIndex;
   final String explanation;
+
+  /// Copie dont les options sont mélangées et dont [correctIndex] suit la
+  /// bonne réponse : sa position dans le JSON ne doit pas être devinable.
+  QuizQuestion withShuffledOptions([Random? random]) {
+    final order = List<int>.generate(options.length, (index) => index)
+      ..shuffle(random);
+    return QuizQuestion(
+      id: id,
+      question: question,
+      options: [for (final index in order) options[index]],
+      correctIndex: order.indexOf(correctIndex),
+      explanation: explanation,
+    );
+  }
 
   factory QuizQuestion.fromJson(Map<String, dynamic> json) => QuizQuestion(
     id: json['id'] as String,

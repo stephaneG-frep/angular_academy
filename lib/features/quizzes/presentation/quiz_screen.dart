@@ -47,7 +47,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
 
   void _restart() {
     setState(() {
-      _questions = [...?_questions]..shuffle();
+      _questions = _shuffle(_questions!);
       _index = 0;
       _correctCount = 0;
       _selected = null;
@@ -56,6 +56,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       _saved = false;
     });
   }
+
+  /// Mélange l'ordre des questions et celui des options de chacune.
+  static List<QuizQuestion> _shuffle(List<QuizQuestion> questions) =>
+      [for (final question in questions) question.withShuffledOptions()]
+        ..shuffle();
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +81,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             ),
           );
         }
-        _questions ??= [...source]..shuffle();
+        _questions ??= _shuffle(source);
         final score = (_correctCount / _questions!.length * 100).round();
         if (_finished && !_saved) {
           _saved = true;

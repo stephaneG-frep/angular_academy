@@ -26,6 +26,7 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
   bool _showHint = false;
   int _attempts = 0;
   List<String> _orderedLines = [];
+  List<String>? _choiceOptions;
   final Map<String, String> _selectedMatches = {};
 
   @override
@@ -98,6 +99,11 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
         if (exercise.type == ExerciseType.orderLines && _orderedLines.isEmpty) {
           _orderedLines = [...exercise.options];
         }
+        // Mélangé une seule fois : la bonne réponse ne doit pas être
+        // systématiquement en tête. « Vrai / Faux » garde son ordre naturel.
+        _choiceOptions ??= exercise.type == ExerciseType.multipleChoice
+            ? ([...exercise.options]..shuffle())
+            : exercise.options;
         return ContentLayout(
           title: exercise.title,
           child: ListView(
@@ -305,7 +311,7 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
             if (_correct != true) setState(() => _selected = value);
           },
           child: Column(
-            children: exercise.options
+            children: (_choiceOptions ?? exercise.options)
                 .map(
                   (option) => Card(
                     child: RadioListTile<String>(

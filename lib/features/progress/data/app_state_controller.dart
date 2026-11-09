@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/services/notification_service.dart';
 import '../domain/app_state.dart';
 import '../domain/progress_engine.dart';
 import 'local_store.dart';
@@ -41,12 +42,19 @@ class AppStateController extends Notifier<AppState> {
   }
 
   void setTextScale(double scale) {
-    state = state.copyWith(textScale: scale.clamp(.85, 1.35));
+    state = state.copyWith(
+      textScale: scale.clamp(AppState.minTextScale, AppState.maxTextScale),
+    );
     _save();
   }
 
   void setDailyGoal(int minutes) {
-    state = state.copyWith(dailyGoalMinutes: minutes);
+    state = state.copyWith(
+      dailyGoalMinutes: minutes.clamp(
+        AppState.minDailyGoal,
+        AppState.maxDailyGoal,
+      ),
+    );
     _save();
   }
 
@@ -61,6 +69,7 @@ class AppStateController extends Notifier<AppState> {
   }
 
   void setLocale(String localeCode) {
+    if (!AppState.supportedLocaleCodes.contains(localeCode)) return;
     state = state.copyWith(localeCode: localeCode);
     _save();
   }
@@ -217,11 +226,14 @@ class AppStateController extends Notifier<AppState> {
   }
 
   Future<void> reset() async {
+    // Sans cela, les rappels déjà planifiés continueraient d'arriver alors
+    // que l'état réinitialisé les affiche comme désactivés.
+    await ref.read(notificationServiceProvider).cancelReminders();
     await _store.clear();
     state = const AppState();
   }
 
-  void importState(Map<String, dynamic> json) {
+  Future<void> importState(Map<String, dynamic> json) async {
     final imported = AppState.fromJson(json);
     state = imported.copyWith(
       streakDays: ProgressEngine.calculateStreak(
@@ -230,6 +242,24 @@ class AppStateController extends Notifier<AppState> {
       ),
     );
     _save();
+    await _syncReminders();
+  }
+
+  /// Aligne les notifications planifiées sur l'état courant. Si la
+  /// planification échoue (plateforme non prise en charge, autorisation
+  /// absente), l'état affiche les rappels comme désactivés.
+  Future<void> _syncReminders() async {
+    final notifications = ref.read(notificationServiceProvider);
+    if (!state.reminderEnabled) {
+      await notifications.cancelReminders();
+      return;
+    }
+    final scheduled = await notifications.scheduleWeekly(
+      hour: state.reminderHour,
+      minute: state.reminderMinute,
+      weekdays: state.reminderDays,
+    );
+    if (!scheduled) setReminder(enabled: false);
   }
 
   AppState _recordActivity({

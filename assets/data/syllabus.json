@@ -1,79 +1,662 @@
 {
   "web": [
-    "Introduction au développement web", "HTML essentiel", "CSS essentiel",
-    "Bases de JavaScript", "Variables et types", "Conditions", "Boucles",
-    "Fonctions", "Tableaux et objets", "Programmation asynchrone",
-    "Modules JavaScript", "Introduction à TypeScript",
-    "DOM et gestion des événements", "Fetch API et gestion des réponses",
-    "Stockage navigateur et sérialisation JSON", "Accessibilité web et ARIA",
-    "npm, scripts et dépendances"
+    {
+      "id": "web-intro",
+      "title": "Introduction au développement web"
+    },
+    {
+      "id": "web-html-essentiel",
+      "title": "HTML essentiel"
+    },
+    {
+      "id": "web-css-essentiel",
+      "title": "CSS essentiel"
+    },
+    {
+      "id": "web-js",
+      "title": "Bases de JavaScript"
+    },
+    {
+      "id": "web-variables-et-types",
+      "title": "Variables et types"
+    },
+    {
+      "id": "web-conditions",
+      "title": "Conditions"
+    },
+    {
+      "id": "web-boucles",
+      "title": "Boucles"
+    },
+    {
+      "id": "web-fonctions",
+      "title": "Fonctions"
+    },
+    {
+      "id": "web-tableaux-et-objets",
+      "title": "Tableaux et objets"
+    },
+    {
+      "id": "web-programmation-asynchrone",
+      "title": "Programmation asynchrone"
+    },
+    {
+      "id": "web-modules-javascript",
+      "title": "Modules JavaScript"
+    },
+    {
+      "id": "web-introduction-typescript",
+      "title": "Introduction à TypeScript"
+    },
+    {
+      "id": "web-dom-et-gestion-des-v-nements",
+      "title": "DOM et gestion des événements"
+    },
+    {
+      "id": "web-fetch-api-et-gestion-des-r-ponses",
+      "title": "Fetch API et gestion des réponses"
+    },
+    {
+      "id": "web-stockage-navigateur-et-s-rialisation-json",
+      "title": "Stockage navigateur et sérialisation JSON"
+    },
+    {
+      "id": "web-accessibilit-web-et-aria",
+      "title": "Accessibilité web et ARIA"
+    },
+    {
+      "id": "web-npm-scripts-et-d-pendances",
+      "title": "npm, scripts et dépendances"
+    }
   ],
   "typescript": [
-    "Pourquoi TypeScript", "Installation et configuration", "Types primitifs",
-    "Tableaux et tuples", "Interfaces", "Types personnalisés",
-    "Fonctions typées", "Classes", "Héritage", "Génériques", "Enums",
-    "Types union", "Types optionnels", "Bonnes pratiques TypeScript",
-    "Narrowing et gardes de type", "Types utilitaires Partial Pick et Omit",
-    "keyof typeof et accès indexé", "Opérateur satisfies et assertions",
-    "Configuration stricte avec tsconfig"
+    {
+      "id": "ts-why",
+      "title": "Pourquoi TypeScript"
+    },
+    {
+      "id": "typescript-installation-et-configuration",
+      "title": "Installation et configuration"
+    },
+    {
+      "id": "typescript-types-primitifs",
+      "title": "Types primitifs"
+    },
+    {
+      "id": "typescript-tableaux-et-tuples",
+      "title": "Tableaux et tuples"
+    },
+    {
+      "id": "typescript-interfaces",
+      "title": "Interfaces"
+    },
+    {
+      "id": "typescript-types-personnalis-s",
+      "title": "Types personnalisés"
+    },
+    {
+      "id": "typescript-fonctions-typ-es",
+      "title": "Fonctions typées"
+    },
+    {
+      "id": "typescript-classes",
+      "title": "Classes"
+    },
+    {
+      "id": "typescript-h-ritage",
+      "title": "Héritage"
+    },
+    {
+      "id": "typescript-g-n-riques",
+      "title": "Génériques"
+    },
+    {
+      "id": "typescript-enums",
+      "title": "Enums"
+    },
+    {
+      "id": "typescript-types-union",
+      "title": "Types union"
+    },
+    {
+      "id": "typescript-types-optionnels",
+      "title": "Types optionnels"
+    },
+    {
+      "id": "typescript-bonnes-pratiques-typescript",
+      "title": "Bonnes pratiques TypeScript"
+    },
+    {
+      "id": "typescript-narrowing-et-gardes-de-type",
+      "title": "Narrowing et gardes de type"
+    },
+    {
+      "id": "typescript-types-utilitaires-partial-pick-et-omit",
+      "title": "Types utilitaires Partial Pick et Omit"
+    },
+    {
+      "id": "typescript-keyof-typeof-et-acc-s-index",
+      "title": "keyof typeof et accès indexé"
+    },
+    {
+      "id": "typescript-op-rateur-satisfies-et-assertions",
+      "title": "Opérateur satisfies et assertions"
+    },
+    {
+      "id": "typescript-configuration-stricte-avec-tsconfig",
+      "title": "Configuration stricte avec tsconfig"
+    }
   ],
   "angular-intro": [
-    "Qu’est-ce qu’Angular", "Angular et les autres frameworks",
-    "Installation de Node.js", "Angular CLI", "Création d’un projet",
-    "Structure d’un projet Angular", "Lancement du serveur", "Premier composant",
-    "Templates", "Interpolation", "Property binding", "Event binding",
-    "Two-way binding", "Directives de contrôle modernes", "Pipes",
-    "Variables et références de template", "Styles de composants et encapsulation",
-    "Gestion des classes et styles dynamiques", "Débogage avec Angular DevTools",
-    "Vues différées avec @defer"
+    {
+      "id": "angular-intro-qu-est-ce-qu-angular",
+      "title": "Qu’est-ce qu’Angular"
+    },
+    {
+      "id": "angular-intro-angular-et-les-autres-frameworks",
+      "title": "Angular et les autres frameworks"
+    },
+    {
+      "id": "angular-intro-installation-de-node-js",
+      "title": "Installation de Node.js"
+    },
+    {
+      "id": "angular-intro-angular-cli",
+      "title": "Angular CLI"
+    },
+    {
+      "id": "angular-intro-cr-ation-d-un-projet",
+      "title": "Création d’un projet"
+    },
+    {
+      "id": "angular-intro-structure-d-un-projet-angular",
+      "title": "Structure d’un projet Angular"
+    },
+    {
+      "id": "angular-intro-lancement-du-serveur",
+      "title": "Lancement du serveur"
+    },
+    {
+      "id": "angular-intro-premier-composant",
+      "title": "Premier composant"
+    },
+    {
+      "id": "angular-intro-templates",
+      "title": "Templates"
+    },
+    {
+      "id": "angular-intro-interpolation",
+      "title": "Interpolation"
+    },
+    {
+      "id": "angular-intro-property-binding",
+      "title": "Property binding"
+    },
+    {
+      "id": "angular-intro-event-binding",
+      "title": "Event binding"
+    },
+    {
+      "id": "angular-intro-two-way-binding",
+      "title": "Two-way binding"
+    },
+    {
+      "id": "angular-intro-directives-de-contr-le-modernes",
+      "title": "Directives de contrôle modernes"
+    },
+    {
+      "id": "angular-intro-pipes",
+      "title": "Pipes"
+    },
+    {
+      "id": "angular-intro-variables-et-r-f-rences-de-template",
+      "title": "Variables et références de template"
+    },
+    {
+      "id": "angular-intro-styles-de-composants-et-encapsulation",
+      "title": "Styles de composants et encapsulation"
+    },
+    {
+      "id": "angular-intro-gestion-des-classes-et-styles-dynamiques",
+      "title": "Gestion des classes et styles dynamiques"
+    },
+    {
+      "id": "angular-intro-d-bogage-avec-angular-devtools",
+      "title": "Débogage avec Angular DevTools"
+    },
+    {
+      "id": "angular-intro-vues-diff-r-es-avec-defer",
+      "title": "Vues différées avec @defer"
+    }
   ],
   "components": [
-    "Anatomie d’un composant", "Création avec Angular CLI",
-    "Composants standalone", "Propriétés", "Méthodes",
-    "Communication parent-enfant", "Input", "Output", "EventEmitter",
-    "Références de template", "Projection de contenu", "Cycle de vie",
-    "ViewChild", "Composants réutilisables",
-    "Signal inputs et fonction output", "Liaison bidirectionnelle avec model",
-    "Host binding et host listeners", "Composants dynamiques",
-    "ContentChild et requêtes de contenu"
+    {
+      "id": "cmp-anatomy",
+      "title": "Anatomie d’un composant"
+    },
+    {
+      "id": "components-cr-ation-avec-angular-cli",
+      "title": "Création avec Angular CLI"
+    },
+    {
+      "id": "components-composants-standalone",
+      "title": "Composants standalone"
+    },
+    {
+      "id": "components-propri-t-s",
+      "title": "Propriétés"
+    },
+    {
+      "id": "components-m-thodes",
+      "title": "Méthodes"
+    },
+    {
+      "id": "cmp-io",
+      "title": "Communication parent-enfant"
+    },
+    {
+      "id": "components-input",
+      "title": "Input"
+    },
+    {
+      "id": "components-output",
+      "title": "Output"
+    },
+    {
+      "id": "components-eventemitter",
+      "title": "EventEmitter"
+    },
+    {
+      "id": "components-r-f-rences-de-template",
+      "title": "Références de template"
+    },
+    {
+      "id": "components-projection-de-contenu",
+      "title": "Projection de contenu"
+    },
+    {
+      "id": "components-cycle-de-vie",
+      "title": "Cycle de vie"
+    },
+    {
+      "id": "components-viewchild",
+      "title": "ViewChild"
+    },
+    {
+      "id": "components-composants-r-utilisables",
+      "title": "Composants réutilisables"
+    },
+    {
+      "id": "components-signal-inputs-et-fonction-output",
+      "title": "Signal inputs et fonction output"
+    },
+    {
+      "id": "components-liaison-bidirectionnelle-avec-model",
+      "title": "Liaison bidirectionnelle avec model"
+    },
+    {
+      "id": "components-host-binding-et-host-listeners",
+      "title": "Host binding et host listeners"
+    },
+    {
+      "id": "components-composants-dynamiques",
+      "title": "Composants dynamiques"
+    },
+    {
+      "id": "components-contentchild-et-requ-tes-de-contenu",
+      "title": "ContentChild et requêtes de contenu"
+    }
   ],
   "services": [
-    "Pourquoi utiliser un service", "Création d’un service",
-    "Injection de dépendances", "Provider", "Partage de données", "Singleton",
-    "Séparation de la logique métier", "Stockage local", "Signaux Angular",
-    "État partagé", "InjectionToken et configuration typée",
-    "Hiérarchie des injecteurs", "Effects et synchronisation des signaux",
-    "Façades et stores de fonctionnalités", "Gestion centralisée des erreurs"
+    {
+      "id": "services-pourquoi-utiliser-un-service",
+      "title": "Pourquoi utiliser un service"
+    },
+    {
+      "id": "services-cr-ation-d-un-service",
+      "title": "Création d’un service"
+    },
+    {
+      "id": "services-injection-de-d-pendances",
+      "title": "Injection de dépendances"
+    },
+    {
+      "id": "services-provider",
+      "title": "Provider"
+    },
+    {
+      "id": "services-partage-de-donn-es",
+      "title": "Partage de données"
+    },
+    {
+      "id": "services-singleton",
+      "title": "Singleton"
+    },
+    {
+      "id": "services-s-paration-de-la-logique-m-tier",
+      "title": "Séparation de la logique métier"
+    },
+    {
+      "id": "svc-storage",
+      "title": "Stockage local"
+    },
+    {
+      "id": "services-signaux-angular",
+      "title": "Signaux Angular"
+    },
+    {
+      "id": "services-tat-partag",
+      "title": "État partagé"
+    },
+    {
+      "id": "services-injectiontoken-et-configuration-typ-e",
+      "title": "InjectionToken et configuration typée"
+    },
+    {
+      "id": "services-hi-rarchie-des-injecteurs",
+      "title": "Hiérarchie des injecteurs"
+    },
+    {
+      "id": "services-effects-et-synchronisation-des-signaux",
+      "title": "Effects et synchronisation des signaux"
+    },
+    {
+      "id": "services-fa-ades-et-stores-de-fonctionnalit-s",
+      "title": "Façades et stores de fonctionnalités"
+    },
+    {
+      "id": "services-gestion-centralis-e-des-erreurs",
+      "title": "Gestion centralisée des erreurs"
+    }
   ],
   "routing-forms": [
-    "Angular Router", "Définition des routes", "RouterLink",
-    "Paramètres de route", "Routes enfants", "Routes protégées", "Guard",
-    "Lazy loading", "Page 404", "Formulaires template-driven",
-    "Formulaires réactifs", "FormControl", "FormGroup", "Validators",
-    "Messages d’erreur", "FormArray", "Formulaires dynamiques",
-    "Formulaires strictement typés", "Validateurs personnalisés",
-    "Validation croisée entre champs", "Resolvers et données de route",
-    "Titres et métadonnées de navigation"
+    {
+      "id": "router",
+      "title": "Angular Router"
+    },
+    {
+      "id": "routing-forms-d-finition-des-routes",
+      "title": "Définition des routes"
+    },
+    {
+      "id": "routing-forms-routerlink",
+      "title": "RouterLink"
+    },
+    {
+      "id": "routing-forms-param-tres-de-route",
+      "title": "Paramètres de route"
+    },
+    {
+      "id": "routing-forms-routes-enfants",
+      "title": "Routes enfants"
+    },
+    {
+      "id": "routing-forms-routes-prot-g-es",
+      "title": "Routes protégées"
+    },
+    {
+      "id": "routing-forms-guard",
+      "title": "Guard"
+    },
+    {
+      "id": "routing-forms-lazy-loading",
+      "title": "Lazy loading"
+    },
+    {
+      "id": "routing-forms-page-404",
+      "title": "Page 404"
+    },
+    {
+      "id": "routing-forms-formulaires-template-driven",
+      "title": "Formulaires template-driven"
+    },
+    {
+      "id": "reactive-forms",
+      "title": "Formulaires réactifs"
+    },
+    {
+      "id": "routing-forms-formcontrol",
+      "title": "FormControl"
+    },
+    {
+      "id": "routing-forms-formgroup",
+      "title": "FormGroup"
+    },
+    {
+      "id": "routing-forms-validators",
+      "title": "Validators"
+    },
+    {
+      "id": "routing-forms-messages-d-erreur",
+      "title": "Messages d’erreur"
+    },
+    {
+      "id": "routing-forms-formarray",
+      "title": "FormArray"
+    },
+    {
+      "id": "routing-forms-formulaires-dynamiques",
+      "title": "Formulaires dynamiques"
+    },
+    {
+      "id": "routing-forms-formulaires-strictement-typ-s",
+      "title": "Formulaires strictement typés"
+    },
+    {
+      "id": "routing-forms-validateurs-personnalis-s",
+      "title": "Validateurs personnalisés"
+    },
+    {
+      "id": "routing-forms-validation-crois-e-entre-champs",
+      "title": "Validation croisée entre champs"
+    },
+    {
+      "id": "routing-forms-resolvers-et-donn-es-de-route",
+      "title": "Resolvers et données de route"
+    },
+    {
+      "id": "routing-forms-titres-et-m-tadonn-es-de-navigation",
+      "title": "Titres et métadonnées de navigation"
+    }
   ],
   "http-rxjs": [
-    "Introduction aux API REST", "HttpClient", "Requête GET", "Requête POST",
-    "Requête PUT", "Requête DELETE", "Gestion des erreurs",
-    "État de chargement", "Introduction à RxJS", "Observable", "Subscription",
-    "Subject", "BehaviorSubject", "Pipe", "Map", "Filter", "SwitchMap",
-    "DebounceTime", "Async Pipe", "Interceptors",
-    "Authentification par token", "CatchError Retry et Finalize",
-    "CombineLatest ForkJoin et Zip", "ConcatMap MergeMap et ExhaustMap",
-    "ShareReplay et mise en cache", "TakeUntilDestroyed et nettoyage automatique"
+    {
+      "id": "http-rxjs-introduction-aux-api-rest",
+      "title": "Introduction aux API REST"
+    },
+    {
+      "id": "http-rxjs-httpclient",
+      "title": "HttpClient"
+    },
+    {
+      "id": "http-rxjs-requ-te-get",
+      "title": "Requête GET"
+    },
+    {
+      "id": "http-rxjs-requ-te-post",
+      "title": "Requête POST"
+    },
+    {
+      "id": "http-rxjs-requ-te-put",
+      "title": "Requête PUT"
+    },
+    {
+      "id": "http-rxjs-requ-te-delete",
+      "title": "Requête DELETE"
+    },
+    {
+      "id": "http-rxjs-gestion-des-erreurs",
+      "title": "Gestion des erreurs"
+    },
+    {
+      "id": "http-rxjs-tat-de-chargement",
+      "title": "État de chargement"
+    },
+    {
+      "id": "http-rxjs-introduction-rxjs",
+      "title": "Introduction à RxJS"
+    },
+    {
+      "id": "http-rxjs-observable",
+      "title": "Observable"
+    },
+    {
+      "id": "http-rxjs-subscription",
+      "title": "Subscription"
+    },
+    {
+      "id": "http-rxjs-subject",
+      "title": "Subject"
+    },
+    {
+      "id": "http-rxjs-behaviorsubject",
+      "title": "BehaviorSubject"
+    },
+    {
+      "id": "http-rxjs-pipe",
+      "title": "Pipe"
+    },
+    {
+      "id": "http-rxjs-map",
+      "title": "Map"
+    },
+    {
+      "id": "http-rxjs-filter",
+      "title": "Filter"
+    },
+    {
+      "id": "http-rxjs-switchmap",
+      "title": "SwitchMap"
+    },
+    {
+      "id": "http-rxjs-debouncetime",
+      "title": "DebounceTime"
+    },
+    {
+      "id": "http-rxjs-async-pipe",
+      "title": "Async Pipe"
+    },
+    {
+      "id": "http-rxjs-interceptors",
+      "title": "Interceptors"
+    },
+    {
+      "id": "http-rxjs-authentification-par-token",
+      "title": "Authentification par token"
+    },
+    {
+      "id": "http-rxjs-catcherror-retry-et-finalize",
+      "title": "CatchError Retry et Finalize"
+    },
+    {
+      "id": "http-rxjs-combinelatest-forkjoin-et-zip",
+      "title": "CombineLatest ForkJoin et Zip"
+    },
+    {
+      "id": "http-rxjs-concatmap-mergemap-et-exhaustmap",
+      "title": "ConcatMap MergeMap et ExhaustMap"
+    },
+    {
+      "id": "http-rxjs-sharereplay-et-mise-en-cache",
+      "title": "ShareReplay et mise en cache"
+    },
+    {
+      "id": "http-rxjs-takeuntildestroyed-et-nettoyage-automatique",
+      "title": "TakeUntilDestroyed et nettoyage automatique"
+    }
   ],
   "advanced": [
-    "Architecture d’une application", "Smart et dumb components",
-    "Gestion d’état", "Signaux avancés", "Change detection",
-    "Optimisation des performances", "Chargement différé", "Tests unitaires",
-    "Tests de composants", "Tests de services", "Sécurité",
-    "Protection contre les injections", "Accessibilité", "Responsive design",
-    "Build de production", "Variables d’environnement", "Déploiement",
-    "Bonnes pratiques professionnelles", "Rendu serveur SSR et hydratation",
-    "Angular sans Zone.js", "PWA et service worker",
-    "Internationalisation et localisation", "CI CD et analyse de qualité"
+    {
+      "id": "advanced-architecture-d-une-application",
+      "title": "Architecture d’une application"
+    },
+    {
+      "id": "advanced-smart-et-dumb-components",
+      "title": "Smart et dumb components"
+    },
+    {
+      "id": "advanced-gestion-d-tat",
+      "title": "Gestion d’état"
+    },
+    {
+      "id": "advanced-signaux-avanc-s",
+      "title": "Signaux avancés"
+    },
+    {
+      "id": "advanced-change-detection",
+      "title": "Change detection"
+    },
+    {
+      "id": "advanced-optimisation-des-performances",
+      "title": "Optimisation des performances"
+    },
+    {
+      "id": "advanced-chargement-diff-r",
+      "title": "Chargement différé"
+    },
+    {
+      "id": "advanced-tests-unitaires",
+      "title": "Tests unitaires"
+    },
+    {
+      "id": "advanced-tests-de-composants",
+      "title": "Tests de composants"
+    },
+    {
+      "id": "advanced-tests-de-services",
+      "title": "Tests de services"
+    },
+    {
+      "id": "advanced-s-curit",
+      "title": "Sécurité"
+    },
+    {
+      "id": "advanced-protection-contre-les-injections",
+      "title": "Protection contre les injections"
+    },
+    {
+      "id": "advanced-accessibilit",
+      "title": "Accessibilité"
+    },
+    {
+      "id": "advanced-responsive-design",
+      "title": "Responsive design"
+    },
+    {
+      "id": "advanced-build-de-production",
+      "title": "Build de production"
+    },
+    {
+      "id": "advanced-variables-d-environnement",
+      "title": "Variables d’environnement"
+    },
+    {
+      "id": "advanced-d-ploiement",
+      "title": "Déploiement"
+    },
+    {
+      "id": "advanced-bonnes-pratiques-professionnelles",
+      "title": "Bonnes pratiques professionnelles"
+    },
+    {
+      "id": "advanced-rendu-serveur-ssr-et-hydratation",
+      "title": "Rendu serveur SSR et hydratation"
+    },
+    {
+      "id": "advanced-angular-sans-zone-js",
+      "title": "Angular sans Zone.js"
+    },
+    {
+      "id": "advanced-pwa-et-service-worker",
+      "title": "PWA et service worker"
+    },
+    {
+      "id": "advanced-internationalisation-et-localisation",
+      "title": "Internationalisation et localisation"
+    },
+    {
+      "id": "advanced-ci-cd-et-analyse-de-qualit",
+      "title": "CI CD et analyse de qualité"
+    }
   ]
 }

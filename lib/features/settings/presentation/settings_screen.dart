@@ -381,11 +381,13 @@ class SettingsScreen extends ConsumerWidget {
         throw const FormatException('Le document est incomplet.');
       }
       AppState.fromJson(value);
-      controller.importState(value);
+      await controller.importState(value);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Progression importée')));
     } on Object {
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(

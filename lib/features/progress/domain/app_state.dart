@@ -99,6 +99,13 @@ class AppState {
   final String lastLocation;
   final DateTime? lastActivityDate;
 
+  static const minTextScale = .85;
+  static const maxTextScale = 1.35;
+  static const minDailyGoal = 5;
+  static const maxDailyGoal = 60;
+  static const supportedLocaleCodes = {'fr', 'en'};
+  static const _defaultReminderDays = {1, 2, 3, 4, 5};
+
   int get currentLevel => levelForXp(totalXp);
 
   int get xpForCurrentLevel => xpThresholdForLevel(currentLevel);
@@ -246,8 +253,11 @@ class AppState {
         (mode) => mode.name == json['themeMode'],
         orElse: () => ThemeMode.system,
       ),
-      textScale: (json['textScale'] as num?)?.toDouble() ?? 1,
-      dailyGoalMinutes: json['dailyGoalMinutes'] as int? ?? 15,
+      textScale: ((json['textScale'] as num?)?.toDouble() ?? 1).clamp(
+        minTextScale,
+        maxTextScale,
+      ),
+      dailyGoalMinutes: _dailyGoal(json['dailyGoalMinutes']),
       completedLessonIds: Set<String>.from(
         json['completedLessonIds'] as List? ?? [],
       ),
@@ -259,10 +269,12 @@ class AppState {
       ),
       completedProjectStepIds: projectSteps,
       favoriteIds: Set<String>.from(json['favoriteIds'] as List? ?? []),
-      quizScores: Map<String, int>.from(json['quizScores'] as Map? ?? {}),
-      totalXp: json['totalXp'] as int? ?? 0,
-      streakDays: json['streakDays'] as int? ?? 0,
-      totalLearningMinutes: json['totalLearningMinutes'] as int? ?? 0,
+      quizScores: Map<String, int>.from(
+        json['quizScores'] as Map? ?? {},
+      ).map((key, value) => MapEntry(key, value.clamp(0, 100))),
+      totalXp: _nonNegative(json['totalXp']),
+      streakDays: _nonNegative(json['streakDays']),
+      totalLearningMinutes: _nonNegative(json['totalLearningMinutes']),
       dailyMinutes: Map<String, int>.from(json['dailyMinutes'] as Map? ?? {}),
       dailyGoalAwardedDates: Set<String>.from(
         json['dailyGoalAwardedDates'] as List? ?? [],
@@ -275,19 +287,50 @@ class AppState {
           .toList(),
       searchHistory: List<String>.from(json['searchHistory'] as List? ?? []),
       reminderEnabled: json['reminderEnabled'] as bool? ?? false,
-      reminderHour: json['reminderHour'] as int? ?? 19,
-      reminderMinute: json['reminderMinute'] as int? ?? 0,
-      reminderDays: Set<int>.from(
-        json['reminderDays'] as List? ?? [1, 2, 3, 4, 5],
-      ),
+      reminderHour: _inRange(json['reminderHour'], 0, 23, fallback: 19),
+      reminderMinute: _inRange(json['reminderMinute'], 0, 59, fallback: 0),
+      reminderDays: _reminderDays(json['reminderDays']),
       animationsEnabled: json['animationsEnabled'] as bool? ?? true,
       soundsEnabled: json['soundsEnabled'] as bool? ?? false,
-      localeCode: json['localeCode'] as String? ?? 'fr',
+      localeCode: supportedLocaleCodes.contains(json['localeCode'])
+          ? json['localeCode'] as String
+          : 'fr',
       lastLessonId: json['lastLessonId'] as String?,
-      lastLocation: json['lastLocation'] as String? ?? '/dashboard',
+      lastLocation: switch (json['lastLocation']) {
+        final String location when location.startsWith('/') => location,
+        _ => '/dashboard',
+      },
       lastActivityDate: DateTime.tryParse(
         json['lastActivityDate'] as String? ?? '',
       ),
     );
+  }
+
+  // Les valeurs lues (Hive ou import JSON) sont ramenées dans les bornes que
+  // l'interface accepte : un curseur ou un menu hors bornes ferait planter
+  // l'écran Réglages.
+  static int _dailyGoal(Object? value) {
+    if (value is! num) return 15;
+    final rounded = (value / 5).round() * 5;
+    return rounded.clamp(minDailyGoal, maxDailyGoal);
+  }
+
+  static int _nonNegative(Object? value) =>
+      value is num ? value.toInt().clamp(0, 1 << 31) : 0;
+
+  static int _inRange(
+    Object? value,
+    int min,
+    int max, {
+    required int fallback,
+  }) => value is num && value >= min && value <= max ? value.toInt() : fallback;
+
+  static Set<int> _reminderDays(Object? value) {
+    final days = (value is List ? value : const [])
+        .whereType<num>()
+        .map((day) => day.toInt())
+        .where((day) => day >= 1 && day <= 7)
+        .toSet();
+    return days.isEmpty ? _defaultReminderDays : days;
   }
 }

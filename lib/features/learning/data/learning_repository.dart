@@ -102,17 +102,20 @@ class LearningRepository {
     Map<String, dynamic> syllabus,
   ) {
     return modules.map((module) {
-      final titles = List<String>.from(syllabus[module.id] as List? ?? []);
-      final existingTitles = module.lessons
-          .map((lesson) => lesson.title.toLowerCase())
-          .toSet();
+      final entries = (syllabus[module.id] as List? ?? []).map(
+        (item) => SyllabusEntry.fromJson(item as Map<String, dynamic>),
+      );
+      final existingIds = module.lessons.map((lesson) => lesson.id).toSet();
       final lessons = [...module.lessons];
-      for (final title in titles) {
-        if (existingTitles.contains(title.toLowerCase())) continue;
+      for (final entry in entries) {
+        // Les leçons rédigées à la main portent le même identifiant que leur
+        // entrée de syllabus : elles ne sont jamais générées en double.
+        if (!existingIds.add(entry.id)) continue;
         lessons.add(
           _buildSyllabusLesson(
             module: module,
-            title: title,
+            id: entry.id,
+            title: entry.title,
             order: lessons.length + 1,
           ),
         );
@@ -132,13 +135,14 @@ class LearningRepository {
 
   Lesson _buildSyllabusLesson({
     required CourseModule module,
+    required String id,
     required String title,
     required int order,
   }) {
     final topic = title.toLowerCase();
     final example = _exampleFor(topic, module.id);
     return Lesson(
-      id: '${module.id}-${_slug(title)}',
+      id: id,
       moduleId: module.id,
       title: title,
       description:
@@ -545,9 +549,16 @@ class LearningRepository {
       "export class LearningExample {\n  readonly title = '$topic';\n  run(): void {\n    console.log(this.title);\n  }\n}",
     );
   }
+}
 
-  String _slug(String value) => value
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
-      .replaceAll(RegExp(r'^-|-$'), '');
+/// Entrée du syllabus : l'identifiant est figé dans le JSON pour que la
+/// progression et les favoris survivent à une correction du titre.
+class SyllabusEntry {
+  const SyllabusEntry({required this.id, required this.title});
+
+  final String id;
+  final String title;
+
+  factory SyllabusEntry.fromJson(Map<String, dynamic> json) =>
+      SyllabusEntry(id: json['id'] as String, title: json['title'] as String);
 }
