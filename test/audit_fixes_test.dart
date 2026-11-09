@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:angular_academy/app/app_info.dart';
 import 'package:angular_academy/core/services/notification_service.dart';
 import 'package:angular_academy/features/learning/data/learning_repository.dart';
 import 'package:angular_academy/features/learning/domain/learning_models.dart';
@@ -37,6 +38,9 @@ class FakeNotificationService implements NotificationService {
 
   @override
   Future<bool> showTest() async => true;
+
+  @override
+  Stream<String> get selectedRoutes => const Stream.empty();
 }
 
 ProviderContainer _container(FakeNotificationService notifications) {
@@ -88,7 +92,6 @@ void main() {
         'reminderDays': [0, 9, 'x'],
         'quizScores': {'web': 250},
         'totalXp': -100,
-        'lastLocation': 'https://exemple.test',
       });
 
       expect(state.textScale, AppState.maxTextScale);
@@ -99,7 +102,6 @@ void main() {
       expect(state.reminderDays, {1, 2, 3, 4, 5});
       expect(state.quizScores['web'], 100);
       expect(state.totalXp, 0);
-      expect(state.lastLocation, '/dashboard');
     });
 
     test('arrondit l’objectif quotidien au cran du curseur', () {
@@ -203,5 +205,51 @@ void main() {
         expect(catalog.lessonById(id), isNotNull, reason: id);
       }
     });
+  });
+
+  group('gamification', () {
+    test('une étape décochée puis recochée ne rapporte qu’une fois', () {
+      final container = _container(FakeNotificationService());
+      final controller = container.read(appStateProvider.notifier);
+
+      controller.toggleProjectStep('counter', 0, 'Étape');
+      controller.toggleProjectStep('counter', 0, 'Étape');
+      controller.toggleProjectStep('counter', 0, 'Étape');
+
+      final state = container.read(appStateProvider);
+      expect(state.totalLearningMinutes, 5);
+      expect(state.completedProjectStepIds['counter'], {'counter:0'});
+    });
+
+    test('les anciennes sauvegardes considèrent les étapes cochées comme '
+        'récompensées', () {
+      final state = AppState.fromJson({
+        'completedProjectStepIds': {
+          'counter': ['counter:0'],
+        },
+      });
+      expect(state.rewardedProjectStepIds, {'counter:0'});
+    });
+
+    test('un projet rapporte l’XP annoncée', () {
+      final container = _container(FakeNotificationService());
+      container
+          .read(appStateProvider.notifier)
+          .completeProject('jobtracker', xp: 700);
+      final project = container
+          .read(appStateProvider)
+          .activityHistory
+          .firstWhere((entry) => entry.type == 'project');
+      expect(project.xp, 700);
+    });
+  });
+
+  test('la version affichée correspond au pubspec', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final version = RegExp(
+      r'^version:\s*([^+\s]+)',
+      multiLine: true,
+    ).firstMatch(pubspec)!.group(1);
+    expect(appVersion, version);
   });
 }

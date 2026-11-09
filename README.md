@@ -48,3 +48,29 @@ Pour Linux :
 ```bash
 flutter run -d linux
 ```
+
+## Publier sur Android
+
+La version release est signée avec la clé décrite dans `android/key.properties`.
+Ce fichier et le keystore ne doivent jamais être versionnés (ils sont ignorés
+par `android/.gitignore`). Sans ce fichier, la release est signée avec la clé
+de debug : pratique en local, mais refusée par le Play Store.
+
+1. Créer le keystore une seule fois et le conserver précieusement :
+
+   ```bash
+   keytool -genkey -v -keystore ~/angular-academy-upload.jks \
+     -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+
+2. Créer `android/key.properties` :
+
+   ```properties
+   storePassword=<mot de passe du keystore>
+   keyPassword=<mot de passe de la clé>
+   keyAlias=upload
+   storeFile=/chemin/absolu/vers/angular-academy-upload.jks
+   ```
+
+3. Construire le paquet : `flutter build appbundle`.
+

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -89,14 +91,8 @@ class AppStateController extends Notifier<AppState> {
     _save();
   }
 
-  void saveLocation(String location) {
-    if (location == state.lastLocation) return;
-    state = state.copyWith(lastLocation: location);
-    _save();
-  }
-
   void openLesson(String id) {
-    state = state.copyWith(lastLessonId: id, lastLocation: '/lessons/$id');
+    state = state.copyWith(lastLessonId: id);
     _save();
   }
 
@@ -139,8 +135,12 @@ class AppStateController extends Notifier<AppState> {
     final wasCompleted = current.contains(stepId);
     wasCompleted ? current.remove(stepId) : current.add(stepId);
     final projectSteps = {...state.completedProjectStepIds, projectId: current};
-    final base = state.copyWith(completedProjectStepIds: projectSteps);
-    state = wasCompleted
+    final alreadyRewarded = state.rewardedProjectStepIds.contains(stepId);
+    final base = state.copyWith(
+      completedProjectStepIds: projectSteps,
+      rewardedProjectStepIds: {...state.rewardedProjectStepIds, stepId},
+    );
+    state = wasCompleted || alreadyRewarded
         ? base
         : _recordActivity(
             base: base,
@@ -153,7 +153,7 @@ class AppStateController extends Notifier<AppState> {
     _save();
   }
 
-  void completeProject(String id, {String? title}) {
+  void completeProject(String id, {required int xp, String? title}) {
     if (state.completedProjectIds.contains(id)) return;
     final base = state.copyWith(
       completedProjectIds: {...state.completedProjectIds, id},
@@ -163,7 +163,7 @@ class AppStateController extends Notifier<AppState> {
       id: id,
       type: 'project',
       title: title ?? 'Projet terminé',
-      xp: 150,
+      xp: xp,
       minutes: 15,
     );
     _save();
@@ -314,6 +314,12 @@ class AppStateController extends Notifier<AppState> {
   }
 
   void _save() {
-    _store.writeState(state.toJson());
+    // L'état en mémoire reste la référence : un échec d'écriture est signalé
+    // sans interrompre l'interface, et la prochaine action réessaiera.
+    unawaited(
+      _store.writeState(state.toJson()).catchError((Object error) {
+        debugPrint('Sauvegarde de la progression impossible : $error');
+      }),
+    );
   }
 }

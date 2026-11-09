@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/services/notification_service.dart';
 import '../features/progress/data/app_state_controller.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'router.dart';
@@ -15,6 +16,11 @@ class AngularAcademyApp extends ConsumerWidget {
       appStateProvider.select(
         (state) => (state.themeMode, state.textScale, state.localeCode),
       ),
+    );
+    final router = ref.watch(appRouterProvider);
+    ref.listen(
+      notificationRouteProvider,
+      (_, next) => next.whenData(router.go),
     );
     return MaterialApp.router(
       title: 'Angular Academy',
@@ -32,7 +38,7 @@ class AngularAcademyApp extends ConsumerWidget {
           child: child!,
         );
       },
-      routerConfig: ref.watch(appRouterProvider),
+      routerConfig: router,
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,8 +11,17 @@ final notificationServiceProvider = Provider<NotificationService>(
   (ref) => const UnsupportedNotificationService(),
 );
 
+/// Routes à ouvrir suite au toucher d'une notification.
+final notificationRouteProvider = StreamProvider<String>(
+  (ref) => ref.watch(notificationServiceProvider).selectedRoutes,
+);
+
 abstract interface class NotificationService {
   bool get canSchedule;
+
+  /// Route portée par une notification touchée, y compris celle qui a lancé
+  /// l'application.
+  Stream<String> get selectedRoutes;
 
   Future<bool> requestPermission();
 
@@ -32,6 +43,9 @@ class UnsupportedNotificationService implements NotificationService {
   bool get canSchedule => false;
 
   @override
+  Stream<String> get selectedRoutes => const Stream.empty();
+
+  @override
   Future<void> cancelReminders() async {}
 
   @override
@@ -49,12 +63,15 @@ class UnsupportedNotificationService implements NotificationService {
 }
 
 class LocalNotificationService implements NotificationService {
-  LocalNotificationService._(this._plugin);
+  LocalNotificationService._(this._plugin, this._taps, this._launchRoute);
 
   final FlutterLocalNotificationsPlugin _plugin;
+  final StreamController<String> _taps;
+  String? _launchRoute;
 
   static Future<LocalNotificationService> initialize() async {
     final plugin = FlutterLocalNotificationsPlugin();
+    final taps = StreamController<String>.broadcast();
     tz.initializeTimeZones();
     try {
       final timezone = await FlutterTimezone.getLocalTimezone();
@@ -70,8 +87,32 @@ class LocalNotificationService implements NotificationService {
         ),
         web: WebInitializationSettings(),
       ),
+      onDidReceiveNotificationResponse: (response) {
+        final route = _routeFrom(response.payload);
+        if (route != null) taps.add(route);
+      },
     );
-    return LocalNotificationService._(plugin);
+    String? launchRoute;
+    try {
+      final launch = await plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        launchRoute = _routeFrom(launch!.notificationResponse?.payload);
+      }
+    } on Object {
+      // Non pris en charge sur certaines plateformes : pas de route initiale.
+    }
+    return LocalNotificationService._(plugin, taps, launchRoute);
+  }
+
+  static String? _routeFrom(String? payload) =>
+      payload != null && payload.startsWith('/') ? payload : null;
+
+  @override
+  Stream<String> get selectedRoutes async* {
+    final launch = _launchRoute;
+    _launchRoute = null;
+    if (launch != null) yield launch;
+    yield* _taps.stream;
   }
 
   @override

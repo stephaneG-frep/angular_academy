@@ -196,10 +196,14 @@ class ProjectDetailScreen extends ConsumerWidget {
                     : () {
                         ref
                             .read(appStateProvider.notifier)
-                            .completeProject(project.id, title: project.title);
+                            .completeProject(
+                              project.id,
+                              xp: project.xp,
+                              title: project.title,
+                            );
                         showXpCelebration(
                           context,
-                          xp: 150,
+                          xp: project.xp,
                           label: 'Projet terminé',
                           animated: progress.animationsEnabled,
                           sound: progress.soundsEnabled,

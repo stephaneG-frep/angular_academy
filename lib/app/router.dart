@@ -26,10 +26,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   final onboardingComplete = ref.watch(
     appStateProvider.select((state) => state.onboardingComplete),
   );
-  final restoredLocation = ref.read(appStateProvider).lastLocation;
-  return GoRouter(
+  final router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: onboardingComplete ? restoredLocation : '/onboarding',
+    // Toujours démarrer sur l'accueil : rouvrir directement une leçon la
+    // laissait sans page en dessous (pas de navigation, retour = quitter).
+    // La carte « Continuer le parcours » reprend la dernière leçon.
+    initialLocation: onboardingComplete ? '/dashboard' : '/onboarding',
     redirect: (context, state) {
       final onboarding = state.matchedLocation == '/onboarding';
       if (!onboardingComplete && !onboarding) return '/onboarding';
@@ -149,6 +151,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  // Le routeur est recréé quand l'onboarding change d'état : on libère
+  // l'instance précédente.
+  ref.onDispose(router.dispose);
+  return router;
 });
 
 class _NotFoundScreen extends StatelessWidget {

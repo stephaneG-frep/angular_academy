@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/utils/breakpoints.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../progress/data/app_state_controller.dart';
 
 class AppShell extends ConsumerWidget {
   const AppShell({required this.navigationShell, super.key});
@@ -23,15 +22,6 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     void go(int index) {
-      const locations = [
-        '/dashboard',
-        '/courses',
-        '/exercises',
-        '/projects',
-        '/progress',
-        '/settings',
-      ];
-      ref.read(appStateProvider.notifier).saveLocation(locations[index]);
       navigationShell.goBranch(
         index,
         initialLocation: index == navigationShell.currentIndex,

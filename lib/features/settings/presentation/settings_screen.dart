@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../app/app_info.dart';
 import '../../../core/services/notification_service.dart';
 import '../../../core/widgets/content_layout.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -162,15 +163,15 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                     );
                     if (selected == null) return;
-                    controller.setReminder(
-                      enabled: true,
-                      hour: selected.hour,
-                      minute: selected.minute,
-                    );
-                    await notifications.scheduleWeekly(
+                    final scheduled = await notifications.scheduleWeekly(
                       hour: selected.hour,
                       minute: selected.minute,
                       weekdays: settings.reminderDays,
+                    );
+                    controller.setReminder(
+                      enabled: scheduled,
+                      hour: selected.hour,
+                      minute: selected.minute,
                     );
                   },
                 ),
@@ -198,11 +199,15 @@ class SettingsScreen extends ConsumerWidget {
                               final days = {...settings.reminderDays};
                               value ? days.add(day.$1) : days.remove(day.$1);
                               if (days.isEmpty) return;
-                              controller.setReminder(enabled: true, days: days);
-                              await notifications.scheduleWeekly(
-                                hour: settings.reminderHour,
-                                minute: settings.reminderMinute,
-                                weekdays: days,
+                              final scheduled = await notifications
+                                  .scheduleWeekly(
+                                    hour: settings.reminderHour,
+                                    minute: settings.reminderMinute,
+                                    weekdays: days,
+                                  );
+                              controller.setReminder(
+                                enabled: scheduled,
+                                days: days,
                               );
                             },
                           );
@@ -277,7 +282,7 @@ class SettingsScreen extends ConsumerWidget {
                 leading: Icon(Icons.info_outline),
                 title: Text('Angular Academy'),
                 subtitle: Text(
-                  'Version 1.0.0 · Cours hors connexion en français',
+                  'Version $appVersion · Cours hors connexion en français',
                 ),
               ),
             ],

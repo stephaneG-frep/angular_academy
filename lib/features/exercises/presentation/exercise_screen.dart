@@ -20,6 +20,10 @@ class ExerciseScreen extends ConsumerStatefulWidget {
 }
 
 class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
+  /// La solution n'est révélée qu'après plusieurs essais : l'afficher dès la
+  /// première erreur permettait de la recopier pour gagner l'XP.
+  static const _attemptsBeforeSolution = 3;
+
   final _controller = TextEditingController();
   String? _selected;
   bool? _correct;
@@ -206,9 +210,18 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
                         ),
                         const SizedBox(height: 10),
                         Text(exercise.explanation),
-                        if (!_correct!) ...[
+                        if (!_correct! &&
+                            _attempts >= _attemptsBeforeSolution) ...[
                           const SizedBox(height: 8),
                           Text('Solution : ${exercise.answers.first}'),
+                        ] else if (!_correct!) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            'Solution affichée après '
+                            '$_attemptsBeforeSolution essais '
+                            '(${_attemptsBeforeSolution - _attempts} restant'
+                            '${_attemptsBeforeSolution - _attempts > 1 ? 's' : ''}).',
+                          ),
                         ],
                       ],
                     ),

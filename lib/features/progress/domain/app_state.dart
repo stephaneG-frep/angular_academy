@@ -49,6 +49,7 @@ class AppState {
     this.completedExerciseIds = const {},
     this.completedProjectIds = const {},
     this.completedProjectStepIds = const {},
+    this.rewardedProjectStepIds = const {},
     this.favoriteIds = const {},
     this.quizScores = const {},
     this.totalXp = 0,
@@ -66,7 +67,6 @@ class AppState {
     this.soundsEnabled = false,
     this.localeCode = 'fr',
     this.lastLessonId,
-    this.lastLocation = '/dashboard',
     this.lastActivityDate,
   });
 
@@ -79,6 +79,10 @@ class AppState {
   final Set<String> completedExerciseIds;
   final Set<String> completedProjectIds;
   final Map<String, Set<String>> completedProjectStepIds;
+
+  /// Étapes déjà comptées dans le temps d'apprentissage : décocher puis
+  /// recocher une étape ne doit pas rapporter de minutes une seconde fois.
+  final Set<String> rewardedProjectStepIds;
   final Set<String> favoriteIds;
   final Map<String, int> quizScores;
   final int totalXp;
@@ -96,7 +100,6 @@ class AppState {
   final bool soundsEnabled;
   final String localeCode;
   final String? lastLessonId;
-  final String lastLocation;
   final DateTime? lastActivityDate;
 
   static const minTextScale = .85;
@@ -151,6 +154,7 @@ class AppState {
     Set<String>? completedExerciseIds,
     Set<String>? completedProjectIds,
     Map<String, Set<String>>? completedProjectStepIds,
+    Set<String>? rewardedProjectStepIds,
     Set<String>? favoriteIds,
     Map<String, int>? quizScores,
     int? totalXp,
@@ -168,7 +172,6 @@ class AppState {
     bool? soundsEnabled,
     String? localeCode,
     String? lastLessonId,
-    String? lastLocation,
     DateTime? lastActivityDate,
   }) => AppState(
     onboardingComplete: onboardingComplete ?? this.onboardingComplete,
@@ -181,6 +184,8 @@ class AppState {
     completedProjectIds: completedProjectIds ?? this.completedProjectIds,
     completedProjectStepIds:
         completedProjectStepIds ?? this.completedProjectStepIds,
+    rewardedProjectStepIds:
+        rewardedProjectStepIds ?? this.rewardedProjectStepIds,
     favoriteIds: favoriteIds ?? this.favoriteIds,
     quizScores: quizScores ?? this.quizScores,
     totalXp: totalXp ?? this.totalXp,
@@ -198,7 +203,6 @@ class AppState {
     soundsEnabled: soundsEnabled ?? this.soundsEnabled,
     localeCode: localeCode ?? this.localeCode,
     lastLessonId: lastLessonId ?? this.lastLessonId,
-    lastLocation: lastLocation ?? this.lastLocation,
     lastActivityDate: lastActivityDate ?? this.lastActivityDate,
   );
 
@@ -215,6 +219,7 @@ class AppState {
     'completedProjectStepIds': completedProjectStepIds.map(
       (key, value) => MapEntry(key, value.toList()),
     ),
+    'rewardedProjectStepIds': rewardedProjectStepIds.toList(),
     'favoriteIds': favoriteIds.toList(),
     'quizScores': quizScores,
     'totalXp': totalXp,
@@ -232,7 +237,6 @@ class AppState {
     'soundsEnabled': soundsEnabled,
     'localeCode': localeCode,
     'lastLessonId': lastLessonId,
-    'lastLocation': lastLocation,
     'lastActivityDate': lastActivityDate?.toIso8601String(),
   };
 
@@ -268,6 +272,11 @@ class AppState {
         json['completedProjectIds'] as List? ?? [],
       ),
       completedProjectStepIds: projectSteps,
+      // Les sauvegardes antérieures n'ont pas ce champ : les étapes déjà
+      // cochées ont forcément été récompensées.
+      rewardedProjectStepIds: json['rewardedProjectStepIds'] is List
+          ? Set<String>.from(json['rewardedProjectStepIds'] as List)
+          : projectSteps.values.expand((steps) => steps).toSet(),
       favoriteIds: Set<String>.from(json['favoriteIds'] as List? ?? []),
       quizScores: Map<String, int>.from(
         json['quizScores'] as Map? ?? {},
@@ -296,10 +305,6 @@ class AppState {
           ? json['localeCode'] as String
           : 'fr',
       lastLessonId: json['lastLessonId'] as String?,
-      lastLocation: switch (json['lastLocation']) {
-        final String location when location.startsWith('/') => location,
-        _ => '/dashboard',
-      },
       lastActivityDate: DateTime.tryParse(
         json['lastActivityDate'] as String? ?? '',
       ),
